@@ -1,0 +1,50 @@
+{
+  "runtimeLicense": "AGPL-3.0-only",
+  "adaptations": [
+    {
+      "path": "Sources/WalnutProtocol/ReceivedFrames.swift",
+      "license": "MIT",
+      "sources": [
+        "apexkit"
+      ]
+    },
+    {
+      "path": "Sources/WalnutProtocol/WalnutReadProtocol.swift",
+      "license": "AGPL-3.0-only",
+      "sources": [
+        "apexkit",
+        "android-atc3"
+      ]
+    },
+    {
+      "path": "Sources/WalnutProtocol/WalnutCommands.swift",
+      "license": "AGPL-3.0-only",
+      "sources": [
+        "apexkit",
+        "android-atc3"
+      ]
+    },
+    {
+      "path": "Sources/WalnutProtocol/WalnutHistoryModels.swift",
+      "license": "AGPL-3.0-only",
+      "sources": [
+        "android-atc3"
+      ]
+    },
+    {
+      "path": "Sources/WalnutProtocol/WalnutHandshake.swift",
+      "license": "AGPL-3.0-only",
+      "sources": [
+        "android-atc3"
+      ]
+    },
+    {
+      "path": "ios/WalnutLoopKitAdapter/Sources/WalnutBluetoothSession.swift",
+      "license": "AGPL-3.0-only",
+      "sources": [
+        "apexkit",
+        "android-atc3"
+      ]
+    }
+  ]
+}

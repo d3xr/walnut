@@ -1,0 +1,412 @@
+{
+  "journal": {
+    "schemaVersion": 1,
+    "deviceID": "00000000-0000-0000-0000-000000000033",
+    "timeZoneIdentifier": "Europe/Moscow",
+    "clockEpoch": 1,
+    "revision": 1,
+    "decisionRevision": 1,
+    "localMaximumBolusSteps": 400,
+    "localMaximumBasalSteps": 400,
+    "insulinActionDuration": 21600,
+    "expectedProfileSteps": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "lastProfileReadback": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "operations": [
+      {
+        "id": "op-33-uncertain",
+        "kind": "tempBasal",
+        "phase": "uncertain",
+        "createdAt": 817932314.468841,
+        "sentAt": 817932316.468841,
+        "pumpTime": 817932300.0,
+        "parameters": {
+          "requestedSteps": 0,
+          "rateSteps": 80,
+          "durationSeconds": 1800
+        },
+        "clockEpoch": 1,
+        "automatic": true,
+        "baselineBolusKeys": [],
+        "baselineTempBasalKeys": [
+          "1a0c02151e00:0:1800"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "apex:00000000-0000-0000-0000-000000000033:tbr:prior",
+        "kind": "tempBasal",
+        "startDate": 817929000.0,
+        "endDate": 817930860.0,
+        "valueSteps": 0,
+        "deliveredSteps": 0,
+        "isMutable": false,
+        "automatic": true,
+        "revision": 1
+      }
+    ],
+    "outbox": [],
+    "boluses": [],
+    "tempBasals": [
+      {
+        "rawClockKey": "1a0c02151e00",
+        "startDate": 817929000.0,
+        "plannedDuration": 1800,
+        "rateSteps": 0,
+        "deliveredSteps": 0,
+        "actualEndDate": 817930860.0,
+        "active": false,
+        "finality": "completed"
+      }
+    ],
+    "historyEventIDs": {
+      "tbr:1a0c02151e00:0:1800": "apex:00000000-0000-0000-0000-000000000033:tbr:prior"
+    },
+    "historyEpochs": {
+      "tbr:1a0c02151e00:0:1800": 1
+    },
+    "historyIssues": [],
+    "ambiguousBoluses": [],
+    "ambiguousTempBasals": [],
+    "basalCoverage": []
+  },
+  "readAt": 817932545.082154,
+  "pumpClock": {
+    "day": 2,
+    "hour": 22,
+    "minute": 29,
+    "month": 12,
+    "second": 0,
+    "year": 2026
+  },
+  "completed": [
+    49,
+    0,
+    38,
+    12,
+    11,
+    33,
+    8
+  ],
+  "quietBolusStatus": true,
+  "priorTerminal": {
+    "actualStartClock": {
+      "day": 2,
+      "hour": 21,
+      "minute": 30,
+      "month": 12,
+      "second": 0,
+      "year": 2026
+    },
+    "deliveredUnits": 0,
+    "durationMinutes": 30,
+    "endClock": {
+      "day": 2,
+      "hour": 22,
+      "minute": 1,
+      "month": 12,
+      "second": 0,
+      "year": 2026
+    },
+    "pumpClock": {
+      "day": 2,
+      "hour": 21,
+      "minute": 30,
+      "month": 12,
+      "second": 0,
+      "year": 2026
+    },
+    "rate": 0,
+    "resultCode": 1
+  },
+  "observation": {
+    "version": {
+      "firmware": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "protocolMajor": 4,
+      "protocolMinor": 12
+    },
+    "status": {
+      "activeProfileIndex": 0,
+      "pumpClock": {
+        "day": 2,
+        "hour": 22,
+        "minute": 29,
+        "month": 12,
+        "second": 0,
+        "year": 2026
+      },
+      "reservoirUnits": 100,
+      "deliveredTodayUnits": 0.1,
+      "scheduledBasalRate": 1,
+      "suspended": false,
+      "locked": false,
+      "tempBasalActive": false,
+      "tempBasalRate": 0,
+      "tempBasalMode": 0,
+      "tempBasalDurationMinutes": 0,
+      "tempBasalElapsedMinutes": 0,
+      "alarmCodes": [],
+      "maximumBasalRate": 10,
+      "maximumBolus": 20,
+      "settings": {
+        "mirroredPayload": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          144,
+          1,
+          32,
+          3
+        ]
+      }
+    },
+    "profiles": [
+      {
+        "index": 0,
+        "rates": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ],
+    "boluses": [],
+    "tempBasals": [],
+    "issues": [],
+    "readAt": 817932545.082154,
+    "bolusRecordCount": 0,
+    "tempBasalRecordCount": 0,
+    "fullBoluses": [],
+    "fullBolusRecordCount": 0,
+    "fullBolusHistoryComplete": true,
+    "finishedTempBasal": {
+      "actualStartClock": {
+        "day": 2,
+        "hour": 21,
+        "minute": 30,
+        "month": 12,
+        "second": 0,
+        "year": 2026
+      },
+      "deliveredUnits": 0,
+      "durationMinutes": 30,
+      "endClock": {
+        "day": 2,
+        "hour": 22,
+        "minute": 1,
+        "month": 12,
+        "second": 0,
+        "year": 2026
+      },
+      "pumpClock": {
+        "day": 2,
+        "hour": 21,
+        "minute": 30,
+        "month": 12,
+        "second": 0,
+        "year": 2026
+      },
+      "rate": 0,
+      "resultCode": 1
+    },
+    "alarms": [],
+    "refills": [],
+    "readRequestsCompleted": [
+      49,
+      0,
+      38,
+      12,
+      11,
+      33,
+      8
+    ],
+    "readRequestsPlanned": [
+      49,
+      0,
+      38,
+      12,
+      11,
+      33,
+      8
+    ],
+    "quietBolusStatus": true,
+    "dailyCounterAnchor": {
+      "capturedAt": 817932545.082154,
+      "pumpClock": 817943340.0,
+      "today": {
+        "index": 0,
+        "day": 817862400.0,
+        "bolusSteps": 0,
+        "basalSteps": 4,
+        "tempBasalSteps": 0
+      },
+      "days": [
+        {
+          "index": 0,
+          "day": 817862400.0,
+          "bolusSteps": 0,
+          "basalSteps": 4,
+          "tempBasalSteps": 0
+        }
+      ],
+      "statusGapSteps": 0
+    }
+  }
+}

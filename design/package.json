@@ -1,0 +1,9 @@
+{
+  "name": "walnut-design",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline design prototype checks, no device communication",
+  "scripts": { "test": "node check.cjs" },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "playwright": "1.65.0" }
+}

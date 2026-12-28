@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Орех × Trio — макет интерфейса</title>
+  <style>
+    :root { --page:#f4f6fa; --surface:#fff; --inset:#f3f5f8; --text:#17243a; --muted:#647186; --line:#dce2eb; --blue:#0875d1; --blue-soft:#e8f3ff; --green:#207b60; --green-soft:#e8f5ef; --amber:#945609; --amber-soft:#fff2dc; --red:#bb3e42; --red-soft:#fcecee; --shadow:0 24px 70px #1a355a12; --phone:#fff; --radius:20px; }
+    [data-theme="dark"] { --page:#0b1421; --surface:#142235; --inset:#0c1b2c; --text:#f0f4fa; --muted:#a8b6cb; --line:#304055; --blue:#5cb1ff; --blue-soft:#153a5b; --green:#76d7ad; --green-soft:#163a32; --amber:#ffc677; --amber-soft:#422f1c; --red:#ff989c; --red-soft:#45252d; --shadow:0 24px 70px #0005; --phone:#101d2e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:var(--page); color:var(--text); line-height:1.5; }
+    button,select,input { font:inherit; }
+    button { cursor:pointer; }
+    button:disabled { cursor:default; opacity:.55; }
+    button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible { outline:3px solid var(--blue); outline-offset:4px; }
+    h1,h2,h3,p { margin:0; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    .skip { position:absolute; left:20px; top:-70px; z-index:9; background:var(--surface); padding:12px; color:var(--blue); }
+    .skip:focus { top:16px; }
+    .top { max-width:1460px; margin:auto; padding:30px 42px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand-icon { width:38px; height:38px; display:grid; place-items:center; background:var(--blue); color:var(--surface); border-radius:13px; font-weight:750; font-size:23px; }
+    .brand strong { font-size:19px; letter-spacing:-.4px; }
+    .brand small { display:block; color:var(--muted); font-size:12px; }
+    .top-actions { display:flex; align-items:center; gap:14px; }
+    .demo-pill { font-size:12px; font-weight:650; color:var(--amber); background:var(--amber-soft); padding:8px 12px; border-radius:30px; }
+    .theme { border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text); min-height:44px; padding:0 14px; font-size:13px; }
+    .intro { max-width:1376px; margin:0 auto 30px; padding:0 0 24px; border-bottom:1px solid var(--line); display:flex; align-items:flex-end; justify-content:space-between; gap:30px; }
+    .eyebrow { font-size:11px; text-transform:uppercase; letter-spacing:1.8px; font-weight:750; color:var(--blue); margin-bottom:10px; }
+    h1 { font-size:clamp(27px,3vw,38px); line-height:1.12; letter-spacing:-1.2px; margin-bottom:10px; }
+    .intro p { max-width:640px; color:var(--muted); font-size:14px; }
+    .stage { color:var(--muted); font-size:12px; text-align:right; flex-shrink:0; }
+    .stage strong { display:block; color:var(--text); font-size:13px; margin-bottom:3px; }
+    .workspace { max-width:1376px; margin:auto; display:grid; grid-template-columns:240px minmax(390px,1fr) 290px; gap:40px; align-items:start; padding-bottom:44px; }
+    .side { position:sticky; top:24px; }
+    .side-title { color:var(--muted); text-transform:uppercase; font-size:10px; letter-spacing:1.5px; margin:0 10px 14px; }
+    .nav { display:flex; flex-direction:column; gap:7px; }
+    .nav button { width:100%; background:transparent; border:1px solid transparent; border-radius:14px; color:var(--muted); text-align:left; display:flex; align-items:center; gap:13px; padding:13px 12px; min-height:58px; }
+    .nav button[aria-current="page"] { background:var(--surface); border-color:var(--line); color:var(--text); box-shadow:0 5px 20px #15284005; }
+    .nav button[aria-current="page"] .nav-number { background:var(--blue-soft); color:var(--blue); }
+    .nav-number { display:grid; place-items:center; flex:0 0 29px; height:29px; border-radius:9px; background:var(--inset); font-size:11px; font-weight:700; }
+    .nav strong { display:block; font-size:13px; font-weight:650; }
+    .nav small { display:block; font-size:11px; margin-top:1px; color:var(--muted); }
+    .note { margin-top:24px; padding:16px; border:1px solid var(--line); border-radius:15px; font-size:12px; color:var(--muted); }
+    .note strong { display:block; margin-bottom:5px; color:var(--text); }
+    .preview { min-width:0; display:flex; flex-direction:column; align-items:center; }
+    .preview-label { color:var(--muted); font-size:11px; margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; width:100%; max-width:400px; }
+    .preview-label span:first-child { letter-spacing:1.2px; text-transform:uppercase; }
+    .phone { width:100%; max-width:400px; border:1px solid var(--line); border-radius:32px; overflow:hidden; background:var(--phone); box-shadow:var(--shadow); }
+    .phone-top { height:35px; padding:11px 24px 0; display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:650; }
+    .status-symbols { display:flex; align-items:center; gap:5px; }
+    .status-bars { display:inline-flex; align-items:flex-end; gap:2px; height:10px; }
+    .status-bars i { display:block; background:var(--text); width:3px; border-radius:1px; }
+    .status-bars i:nth-child(1) { height:4px; } .status-bars i:nth-child(2) { height:6px; } .status-bars i:nth-child(3) { height:8px; } .status-bars i:nth-child(4) { height:10px; }
+    .battery { width:18px; height:9px; border:1px solid var(--text); border-radius:3px; padding:1px; }
+    .battery:after { content:""; display:block; height:100%; width:80%; background:var(--text); border-radius:1px; }
+    .phone-nav { display:flex; align-items:center; justify-content:space-between; padding:15px 20px 13px; border-bottom:1px solid var(--line); font-size:13px; }
+    .phone-nav a { color:var(--blue); text-decoration:none; min-height:32px; display:flex; align-items:center; }
+    .phone-nav strong { font-weight:650; }
+    .phone-nav span { width:49px; text-align:right; color:var(--muted); font-size:11px; }
+    .screen { padding:24px 20px 20px; min-height:617px; }
+    .screen h2 { font-size:27px; letter-spacing:-.8px; line-height:1.15; margin-bottom:8px; }
+    .screen h3 { font-size:15px; line-height:1.3; font-weight:650; }
+    .screen .subtitle { color:var(--muted); font-size:13px; line-height:1.5; margin-bottom:22px; }
+    .card { padding:17px; background:var(--inset); border-radius:17px; margin-top:14px; }
+    .card-white { background:var(--surface); border:1px solid var(--line); }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:14px; }
+    .row.start { align-items:flex-start; }
+    .muted { color:var(--muted); }
+    .small { font-size:12px; line-height:1.5; }
+    .tiny { font-size:11px; }
+    .pill { display:inline-flex; align-items:center; gap:5px; border-radius:99px; padding:5px 8px; font-size:10px; font-weight:650; color:var(--muted); background:var(--inset); }
+    .pill.blue { color:var(--blue); background:var(--blue-soft); }
+    .pill.green { color:var(--green); background:var(--green-soft); }
+    .pill.amber { color:var(--amber); background:var(--amber-soft); }
+    .dot { width:5px; height:5px; background:currentColor; border-radius:50%; }
+    .pump-art { display:flex; justify-content:center; align-items:center; height:126px; margin:14px 0 20px; }
+    .pump-body { width:92px; height:116px; background:linear-gradient(135deg,#f7fbff,#d7e0ec); border:1px solid #bdcbdc; border-radius:19px; box-shadow:10px 13px 20px #0a223714; padding:14px 11px; transform:rotate(-7deg); }
+    .pump-screen { height:47px; border:4px solid #52657b; background:#a5c9d0; border-radius:6px; padding:5px; display:flex; align-items:center; justify-content:center; font-size:8px; color:#344c54; font-weight:800; letter-spacing:1px; }
+    .pump-buttons { display:flex; justify-content:center; gap:6px; margin-top:12px; }
+    .pump-buttons i { height:11px; width:11px; border-radius:50%; border:1px solid #8394a7; background:#b2c2d3; }
+    .pump-buttons i:nth-child(2) { background:#739bbb; }
+    .caption { font-size:10px; color:var(--muted); text-align:center; margin-top:-15px; margin-bottom:21px; }
+    .steps { margin-top:18px; }
+    .step { display:flex; gap:11px; padding:12px 0; border-bottom:1px solid var(--line); font-size:12px; }
+    .step:last-child { border-bottom:0; }
+    .step-index { width:22px; height:22px; display:grid; place-items:center; background:var(--blue-soft); color:var(--blue); border-radius:50%; font-weight:650; flex-shrink:0; }
+    .step p { color:var(--muted); margin-top:3px; }
+    .action { display:block; width:100%; min-height:46px; padding:12px 14px; border-radius:12px; border:0; color:#fff; background:#0875d1; font-weight:650; font-size:13px; margin-top:18px; text-align:center; }
+    .action.secondary { background:var(--blue-soft); color:var(--blue); }
+    .action.neutral { border:1px solid var(--line); background:var(--surface); color:var(--text); }
+    .action.danger { color:var(--red); background:var(--red-soft); }
+    .action + .action { margin-top:9px; }
+    .footnote { font-size:11px; color:var(--muted); text-align:center; margin-top:11px; }
+    .notice { padding:15px; border-radius:15px; display:flex; gap:12px; align-items:flex-start; background:var(--amber-soft); color:var(--amber); margin:19px 0; }
+    .notice.blue { background:var(--blue-soft); color:var(--blue); }
+    .notice.green { background:var(--green-soft); color:var(--green); }
+    .notice .icon { width:23px; height:23px; border:1.5px solid currentColor; border-radius:50%; display:grid; place-items:center; flex-shrink:0; font-size:13px; font-weight:700; }
+    .notice p { font-size:12px; margin-top:4px; line-height:1.5; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+    .stat { padding:16px; background:var(--inset); border-radius:17px; }
+    .stat .label { font-size:11px; color:var(--muted); }
+    .stat .value { font-size:30px; font-weight:650; letter-spacing:-1px; margin-top:5px; }
+    .stat .value small { font-size:12px; font-weight:500; letter-spacing:0; color:var(--muted); }
+    .meter { height:4px; border-radius:5px; background:var(--line); margin-top:10px; }
+    .meter span { display:block; height:100%; background:var(--blue); border-radius:5px; }
+    .list { background:var(--inset); border-radius:17px; padding:0 16px; margin-top:16px; }
+    .list-row { padding:14px 0; border-bottom:1px solid var(--line); font-size:12px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+    .list-row:last-child { border:0; }
+    .list-row strong { font-weight:550; text-align:right; }
+    .section-label { margin:23px 0 8px 3px; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:1px; }
+    .link-row { min-height:48px; display:flex; align-items:center; justify-content:space-between; width:100%; padding:12px 15px; text-align:left; color:var(--text); background:var(--inset); border:0; border-radius:12px; font-size:13px; }
+    .link-row span:last-child { color:var(--muted); }
+    .timeline { list-style:none; margin:18px 0 0; padding:0; }
+    .timeline li { position:relative; padding:0 0 20px 26px; font-size:12px; }
+    .timeline li:not(:last-child):before { content:""; position:absolute; width:1px; background:var(--line); top:13px; bottom:0; left:6px; }
+    .timeline li:after { content:""; position:absolute; left:0; top:4px; width:11px; height:11px; border-radius:50%; border:2px solid var(--line); background:var(--phone); }
+    .timeline li.done:after { background:var(--green); border-color:var(--green); }
+    .timeline li.current:after { background:var(--amber); border-color:var(--amber); }
+    .timeline li p { color:var(--muted); margin-top:3px; }
+    .tabbar { display:flex; padding:12px 12px 16px; border-top:1px solid var(--line); justify-content:space-around; }
+    .tabbar span { font-size:9px; text-align:center; color:var(--muted); width:58px; }
+    .tabbar i { display:block; font-size:17px; font-style:normal; line-height:1.5; }
+    .tabbar .active { color:var(--blue); }
+    .home-line { width:110px; height:4px; margin:0 auto 8px; border-radius:10px; background:var(--text); opacity:.7; }
+    .annotation { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:21px; }
+    .annotation h2 { font-size:15px; font-weight:650; margin-bottom:8px; }
+    .annotation p { color:var(--muted); font-size:12px; }
+    .annotation .rule { padding-top:15px; border-top:1px solid var(--line); margin-top:17px; }
+    .annotation .rule strong { display:block; font-size:12px; margin-bottom:5px; }
+    .controls { margin-top:18px; }
+    .controls label { display:block; font-size:11px; color:var(--muted); margin-bottom:7px; }
+    .controls select { width:100%; min-height:44px; padding:10px; background:var(--inset); color:var(--text); border:1px solid var(--line); border-radius:10px; font-size:12px; }
+    .scenario-action { width:100%; min-height:42px; padding:10px; background:var(--surface); border:1px solid var(--line); border-radius:10px; color:var(--text); font-size:12px; margin-top:8px; }
+    .scenario-action:hover { background:var(--inset); }
+    .demo-log { margin-top:16px; color:var(--muted); font-size:11px; min-height:46px; }
+    .review-footer { max-width:1376px; padding:20px 0 30px; margin:auto; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:20px; font-size:11px; color:var(--muted); }
+    dialog { border:1px solid var(--line); border-radius:22px; padding:25px; width:calc(100% - 40px); max-width:360px; color:var(--text); background:var(--surface); box-shadow:var(--shadow); }
+    dialog::backdrop { background:#07182f88; backdrop-filter:blur(3px); }
+    dialog h2 { font-size:21px; margin-bottom:10px; line-height:1.2; }
+    dialog p { color:var(--muted); font-size:13px; }
+    dialog .demo-dialog { font-size:10px; color:var(--amber); margin-bottom:12px; text-transform:uppercase; letter-spacing:1px; }
+    .icon-list { display:flex; gap:10px; margin-top:12px; }
+    .icon-tile { width:35px; height:35px; background:var(--blue-soft); color:var(--blue); border-radius:11px; display:grid; place-items:center; font-size:17px; }
+    .password-placeholder { border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--muted); padding:15px; font-size:13px; margin-top:18px; }
+    @media (max-width:1459px) { .intro,.workspace,.review-footer { margin-left:42px; margin-right:42px; } .workspace { grid-template-columns:220px minmax(350px,1fr) 260px; gap:28px; } }
+    @media (max-width:1150px) { .workspace { grid-template-columns:180px minmax(340px,1fr); gap:26px; } .inspector { grid-column:2; width:100%; max-width:400px; justify-self:center; } .side { grid-row:1 / span 2; } .stage { display:none; } }
+    @media (max-width:680px) { .top { padding:20px 18px; gap:12px; align-items:flex-start; } .top-actions { flex-direction:column; align-items:flex-end; gap:8px; } .theme { min-height:38px; } .demo-pill { font-size:10px; padding:6px 8px; } .intro,.workspace,.review-footer { margin-left:18px; margin-right:18px; } .intro { margin-bottom:18px; padding-bottom:18px; } .intro p { font-size:12px; } h1 { font-size:27px; } .workspace { display:block; } .side { position:static; margin-bottom:22px; } .side-title,.note { display:none; } .nav { flex-direction:row; gap:7px; overflow-x:auto; padding:4px 2px 10px; } .nav button { flex:0 0 auto; width:auto; padding:10px; min-height:44px; gap:7px; } .nav small { display:none; } .nav-number { width:22px; height:22px; flex-basis:22px; font-size:10px; } .nav strong { font-size:11px; } .inspector { margin:24px auto 0; } .screen { min-height:580px; } .review-footer { flex-direction:column; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; scroll-behavior:auto!important; } }
+    @media print { .side,.top-actions,.controls,.review-footer { display:none; } .workspace { display:block; } .phone { box-shadow:none; } .inspector { margin:20px auto; max-width:400px; } }
+    .field { display:block; margin:17px 0; }
+    .field > span { display:block; font-size:12px; font-weight:600; margin-bottom:7px; }
+    .field input,.field select { width:100%; min-height:48px; padding:11px 13px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text); font-size:16px; }
+    .field small { display:block; font-size:11px; color:var(--muted); margin-top:5px; }
+    .input-error { color:var(--red); font-size:12px; margin:8px 0; }
+    .quick { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:18px 0; }
+    .quick .action { margin:0; }
+    .link-row + .link-row { margin-top:8px; }
+    .metric { font-size:36px; font-weight:700; letter-spacing:-1px; margin:12px 0 5px; }
+    .metric small { font-size:14px; font-weight:500; }
+    .event { padding:16px 0; border-bottom:1px solid var(--line); }
+    .event:last-child { border:0; }
+    .event strong { font-size:13px; }
+    .amounts { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:11px; }
+    .amounts span { display:block; color:var(--muted); font-size:10px; }
+    .amounts b { font-size:14px; }
+    .nav { gap:3px; }
+    .nav button { min-height:52px; padding-top:10px; padding-bottom:10px; }
+    .profile-table { width:100%; border-collapse:collapse; font-size:12px; margin-top:12px; }
+    .profile-table th,.profile-table td { text-align:left; padding:9px 0; border-bottom:1px solid var(--line); }
+    .profile-table th { color:var(--muted); font-weight:500; }
+    .profile-table td:last-child,.profile-table th:last-child { text-align:right; }
+    .controls .field input { min-height:44px; font-size:14px; }
+    @media(max-width:400px) { .screen { padding:20px 15px; } .screen h2 { font-size:24px; } .row.start { gap:8px; } .stat { padding:13px; } .list { padding:0 12px; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#screen">К экрану приложения</a>
+<header class="top"><div class="brand"><span class="brand-icon" aria-hidden="true">◉</span><div><strong>Орех × Trio</strong><small>Управление помпой</small></div></div><div class="top-actions"><span class="demo-pill">Макет · демонстрационные данные</span><button class="theme" id="theme" type="button" aria-pressed="false">Тёмная тема</button></div></header>
+<section class="intro" aria-labelledby="page-title"><div><div class="eyebrow">Интерфейс · 11 ноября 2026</div><h1 id="page-title">Всё управление Орех — в Trio.</h1><p>Подача, профили и история в одном модуле. Выберите действие в телефоне, затем задайте ответ помпы в панели сценариев.</p></div><div class="stage"><strong>Полный набор функций</strong>Один модуль · одно подключение<br>Болюс, базал, профили и настройки</div></section>
+<main class="workspace">
+<aside class="side" aria-label="Экраны макета"><div class="side-title">Экраны модуля</div><nav class="nav" id="screens"></nav><div class="note"><strong>Одна связь с помпой</strong>Все экраны используют один модуль Орех внутри Trio. Запрос и подтверждённое количество сохраняются отдельно.</div></aside>
+<section class="preview" aria-label="Предпросмотр экрана Trio"><div class="preview-label"><span id="preview-kind">Trio · Орех</span><span>iPhone</span></div><div class="phone"><div class="phone-top" aria-hidden="true"><span>9:41</span><div class="status-symbols"><span class="status-bars"><i></i><i></i><i></i><i></i></span><span class="battery"></span></div></div><div class="phone-nav"><a href="#" id="phone-back" aria-label="К обзору Орех">‹ Орех</a><strong id="phone-title">Помпа</strong><span>Trio</span></div><div class="screen" id="screen" tabindex="-1"></div><div class="tabbar" aria-hidden="true"><span><i>◉</i>Главная</span><span><i>▤</i>История</span><span class="active"><i>⚙</i>Настройки</span></div><div class="home-line" aria-hidden="true"></div></div></section>
+<aside class="inspector" aria-label="Сценарии и ответы помпы"><div class="annotation"><div class="eyebrow">Просмотр поведения</div><h2 id="annotation-title"></h2><p id="annotation-copy"></p><div class="rule"><strong>Смысл состояния</strong><p id="annotation-rule"></p></div><div class="controls"><label for="scenario">Сценарий</label><select id="scenario"></select><div id="outcomes"></div></div><div class="demo-log" id="demo-log" role="status" aria-live="polite">Действия меняют только состояние макета.</div></div></aside>
+</main><footer class="review-footer"><span>Орех × Trio</span><span>Интерфейс · 11 ноября 2026</span></footer>
+<dialog id="confirmation" aria-labelledby="dialog-title" aria-describedby="dialog-copy"><h2 id="dialog-title"></h2><p id="dialog-copy"></p><div id="dialog-fields"></div><div class="input-error" id="dialog-error" role="alert"></div><button class="action" id="dialog-confirm" type="button"></button><button class="action neutral" id="dialog-dismiss" type="button">Вернуться</button></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const screens={overview:['Обзор помпы','Состояние и быстрые действия'],bolus:['Болюс','Подача и отмена'],tbr:['Временный базал','Скорость и длительность'],profile:['Профили','Запись и выбор'],history:['История','Фактическое количество'],settings:['Настройки','Часы, пределы и инсулин'],connect:['Подключение','Поиск и пароль'],recovery:['Проверка после обрыва','Результат прошлой команды'],diagnostics:['Диагностика','Общее соединение Орех']};
+const presets={
+overview:[['ready','Свежие данные'],['suspended','Подача остановлена'],['uncertain','Нет ответа'],['unread','История ещё не получена']],
+bolus:[['idle','Ввод количества'],['pending','Запрос отправлен'],['active','Подача продолжается'],['cancelling','Ожидание отмены'],['unknown','Ответ потерян'],['complete','Итог подтверждён']],
+tbr:[['idle','Ввод скорости'],['pending','Запрос отправлен'],['active','Временный базал действует'],['cancelling','Ожидание отмены'],['unknown','Ответ потерян'],['complete','Итог подтверждён']],
+profile:[['match','Расписание совпадает'],['different','Расписание отличается'],['writing','Контрольное чтение после записи'],['selecting','Подтверждение выбора'],['unknown','Результат записи неизвестен']],
+history:[['ready','История получена'],['partial','Частичная подача'],['unknown','Есть неизвестное количество']],
+settings:[['ready','Текущие настройки'],['clockDifference','Часы расходятся'],['clockPending','Проверка установки часов'],['clockUnknown','Результат установки неизвестен'],['saved','Локальные пределы сохранены']],
+connect:[['waiting','Помпа не подключена'],['found','Помпа найдена'],['password','Помпа запросила пароль'],['wrong','Неверный пароль'],['connected','Соединение установлено'],['failed','Подключение не удалось']],
+recovery:[['unknown','Исход команды неизвестен'],['reading','Чтение истории'],['cancelling','Ожидание отмены'],['stopping','Ожидание остановки'],['resolved','Количество подтверждено']],
+diagnostics:[['connected','Свежие сведения'],['stale','Сведения устарели'],['disconnected','Нет связи']]
+};
+const explanation={
+overview:['Подача и свежесть — разные сведения','Обзор показывает состояние помпы и быстрые действия.','Обновление истории не возобновляет остановленную подачу.'],
+bolus:['Запрос не равен выполненной дозе','Количества запроса, промежуточного счётчика и итога разделены.','Отмена сохраняет фактически введённое количество. Принятый запрос не превращается в завершённую дозу.'],
+tbr:['Скорость — не итоговое количество','Скорость и время подтверждаются чтением состояния помпы.','Итог берётся из помпы, а не вычисляется из запрошенной скорости и времени.'],
+profile:['Записать и выбрать — разные действия','Расписание Trio записывается в выбранный профиль, затем читается обратно.','Активный профиль меняется только после подтверждения выбора.'],
+history:['История показывает фактический итог','Неизвестное количество остаётся неизвестным до нового результата.','Повторное чтение обновляет прежнюю запись и не создаёт вторую дозу.'],
+settings:['Настройки названы прямо','Часы меняются явной командой; пределы и инсулин сохраняются в Trio.','Локальное сохранение не выдаётся за запись аппаратных пределов помпы.'],
+connect:['Подключение ведёт прямо в обзор','Поиск, при необходимости пароль, получение сведений о помпе.','Поле секрета в макете не принимает ввод. Ответы задаются в этой панели.'],
+recovery:['Сначала уточнить прошлый запрос','Новая подача ждёт результата прошлой операции.','Отмена и остановка доступны отдельно. Остановка не уточняет количество прежнего болюса.'],
+diagnostics:['Один модуль и одно соединение','Диагностика находится внутри Trio и использует общую сессию Орех.','Переход на экран сам по себе не создаёт свежие данные.']
+};
+function model(){return {screen:'overview',scenario:'ready',connected:true,connectStep:'connected',hasSnapshot:true,fresh:true,delivery:'running',pending:null,dialog:null,reading:false,last:'',bolus:null,tbr:null,profile:'Основной',selected:'Основной',matches:{'Основной':true,'Выходной':false},profileStatus:'match',clock:'same',maxBolus:10,maxBasal:3,insulin:'НовоРапид',message:'',seq:4,events:[{id:3,kind:'bolus',requested:1.5,actual:1.5,status:'complete',time:'09:15'},{id:2,kind:'tbr',rate:0.7,duration:30,actual:0.32,status:'complete',time:'08:30'},{id:1,kind:'bolus',requested:2,actual:0.8,status:'cancelled',time:'08:10'}]};}
+const state=model();
+const fmt=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const amount=n=>n===null||n===undefined?'Не подтверждено':fmt(n)+' ЕД';
+const pill=(text,kind='blue')=>'<span class="pill '+kind+'"><span class="dot"></span>'+text+'</span>';
+const notice=(title,copy,kind='amber')=>'<div class="notice '+kind+'"><span class="icon" aria-hidden="true">'+(kind==='green'?'✓':kind==='blue'?'i':'!')+'</span><div><h3>'+title+'</h3><p>'+copy+'</p></div></div>';
+const button=(text,action,kind='',disabled=false)=>'<button type="button" class="action '+kind+'" data-action="'+action+'" '+(disabled?'disabled':'')+'>'+text+'</button>';
+const link=(text,key)=>'<button type="button" class="link-row" data-go="'+key+'"><span>'+text+'</span><span aria-hidden="true">›</span></button>';
+const list=rows=>'<div class="list">'+rows.map(([a,b])=>'<div class="list-row"><span class="muted">'+a+'</span><strong>'+b+'</strong></div>').join('')+'</div>';
+const field=(id,label,value='',help='')=>'<label class="field" for="'+id+'"><span>'+label+'</span><input type="number" step="any" inputmode="decimal" autocomplete="off" id="'+id+'" value="'+value+'"><small>'+help+'</small></label>';
+const busy=()=>state.pending?.phase==='pending';
+const unresolved=()=>state.bolus?.status==='unknown'||state.tbr?.status==='unknown'||state.pending?.phase==='unknown';
+function reviewKind(){if(state.reading){if(state.bolus&&!['complete','cancelled'].includes(state.bolus.status))return 'bolus';if(state.tbr&&!['complete','cancelled'].includes(state.tbr.status))return 'tbr';}if(['tbr','cancelTbr'].includes(state.pending?.kind))return 'tbr';if(state.bolus&&!['complete','cancelled'].includes(state.bolus.status))return 'bolus';if(state.tbr&&!['complete','cancelled'].includes(state.tbr.status))return 'tbr';return null;}
+const currentEvent=id=>state.events.find(x=>x.id===id);
+function addEvent(data){const e={id:state.seq++,time:'09:41',actual:null,status:'pending',...data};state.events.unshift(e);return e.id;}
+function blocked(resume=false){if(!state.connected)return 'Нет связи с помпой.';if(unresolved()||!state.fresh)return 'Нужно проверить прошлую подачу по истории.';if(busy())return 'Ожидается ответ на предыдущую команду.';if(!resume&&state.delivery==='suspended')return 'Подача остановлена.';if(!state.matches[state.profile])return 'Активный профиль помпы отличается от Trio.';if(!state.insulin)return 'Выберите инсулин.';return '';}
+function announce(s){$('demo-log').textContent=s;}
+function go(screen){state.screen=screen;state.scenario='current';render();}
+function fixtureOperation(kind,status,actual=null){const values=kind==='bolus'?{requested:2}:{rate:0.8,duration:30};const id=addEvent({kind,...values,status,actual:status==='complete'?actual:null});state[kind]={id,...values,status,actual};return state[kind];}
+function preset(screen,key){
+ Object.assign(state,model(),{screen,scenario:key});
+ if(screen==='overview'){if(key==='suspended')state.delivery='suspended';if(key==='uncertain'){state.connected=false;state.fresh=false;state.delivery='unknown';}if(key==='unread'){state.fresh=false;state.hasSnapshot=false;state.events=[];state.delivery='unknown';}}
+ if(screen==='bolus'||screen==='tbr'){if(key!=='idle'){fixtureOperation(screen,key,key==='complete'?(screen==='bolus'?0.65:0.24):key==='active'&&screen==='bolus'?0.8:null);if(['pending','cancelling','unknown'].includes(key))state.pending={kind:key==='cancelling'?(screen==='bolus'?'cancelBolus':'cancelTbr'):screen,phase:key==='unknown'?'unknown':'pending'};if(key==='unknown')state.fresh=false;}}
+ if(screen==='profile'){state.profileStatus=key;state.matches['Основной']=key==='match';if(key==='selecting')state.selected='Выходной';if(['writing','selecting','unknown'].includes(key))state.pending={kind:key==='selecting'?'selectProfile':'writeProfile',profile:state.selected,phase:key==='unknown'?'unknown':'pending'};}
+ if(screen==='history'){if(key==='partial')fixtureOperation('bolus','complete',0.65);if(key==='unknown'){fixtureOperation('bolus','unknown');state.fresh=false;}}
+ if(screen==='settings'){if(key==='clockDifference')state.clock='different';if(key==='clockPending'||key==='clockUnknown'){state.clock=key==='clockPending'?'pending':'unknown';state.pending={kind:'clock',phase:state.clock==='unknown'?'unknown':'pending'};}if(key==='saved')state.message='Пределы сохранены в Trio.';}
+ if(screen==='connect'){state.connectStep=key;state.connected=key==='connected';state.hasSnapshot=false;state.fresh=false;state.delivery='unknown';state.events=[];}
+ if(screen==='recovery'){if(key==='resolved'){fixtureOperation('bolus','complete',0.65);state.last='Количество подтверждено';}else{fixtureOperation('bolus','unknown');state.fresh=false;state.pending={kind:key==='cancelling'?'cancelBolus':key==='stopping'?'stop':'bolus',phase:['cancelling','stopping'].includes(key)?'pending':'unknown'};state.reading=key==='reading';}}
+ if(screen==='diagnostics'){state.connected=key!=='disconnected';state.fresh=key==='connected';}
+ render();announce('Сценарий выбран. Ответ помпы задаётся отдельно.');
+}
+function waitingText(){return {bolus:'Запрос болюса отправлен. Количество ещё не подтверждено.',cancelBolus:'Запрос отмены отправлен. Ожидаем фактическое количество.',tbr:'Проверяем скорость и длительность в помпе.',cancelTbr:'Ожидаем отмену и итоговое количество.',stop:'Запрос остановки отправлен. Остановка ещё не подтверждена.',resume:'Запрос возобновления отправлен. Подача ещё не подтверждена.',writeProfile:'Расписание отправлено. Читаем его обратно.',selectProfile:'Проверяем, какой профиль стал активным.',clock:'Время отправлено. Читаем часы обратно.'}[state.pending?.kind]||'Ожидаем сведения помпы.';}
+function overview(){
+ const stopped=state.delivery==='suspended',unknown=!state.fresh||!state.connected;
+ return '<div class="row start"><div><h2>Орех</h2><p class="subtitle">Помпа</p></div>'+pill(state.connected?'На связи':'Нет связи',state.connected?'green':'amber')+'</div><div class="stats"><div class="stat"><div class="label">Батарея</div><div class="value">'+(state.hasSnapshot?'72<small> %</small>':'—')+'</div></div><div class="stat"><div class="label">Резервуар</div><div class="value">'+(state.hasSnapshot?'168<small> ЕД</small>':'—')+'</div></div></div><p class="small muted" style="margin:9px 3px">'+(state.hasSnapshot?(unknown?'Последние полученные показания':'Показания · 1 минуту назад'):'Сведения ещё не получены')+'</p>'+
+ (stopped?notice('Подача остановлена','Состояние подтверждено помпой.'):unknown?notice('Нужна проверка истории','Перед новой подачей нужно получить результат прежних операций.'):notice(state.tbr?.status==='active'?'Временный базал действует':'Подача по профилю',state.tbr?.status==='active'?fmt(state.tbr.rate)+' ЕД/ч · '+state.tbr.duration+' минут':state.profile+' · история обновлена.','green'))+
+ '<div class="quick">'+button('Болюс','goBolus','secondary')+button('Временный базал','goTbr','secondary')+'</div>'+list([['Подача',stopped?'Остановлена':unknown?'Требует проверки':'Включена'],['История',state.fresh?'Получена · 1 минуту назад':'Не сверена'],['Активный профиль',state.profile],['Профиль Trio',state.matches[state.profile]?'Совпадает':'Отличается']])+
+ '<div class="section-label">Управление и данные</div>'+link('Профили помпы','profile')+link('История подачи','history')+link('Настройки Орех','settings')+(unknown?button('Проверить прошлую подачу','goRecovery','secondary'):'')+
+ (stopped?button('Возобновить подачу','resume','',!!blocked(true)):button('Остановить подачу','stop','danger',state.pending?.kind==='stop'&&busy()))+(busy()?notice('Ожидаем подтверждение',waitingText(),'blue'):'');
+}
+function operation(kind){
+ const o=state[kind],isBolus=kind==='bolus',done=o&&['complete','cancelled'].includes(o.status),block=blocked();
+ let html='<h2>'+(isBolus?'Болюс':'Временный базал')+'</h2><p class="subtitle">'+(isBolus?'Количество инсулина и результат подачи.':'Скорость на выбранное время.')+'</p>';
+ if(!o||done){
+  if(done)html+=notice(o.status==='cancelled'?'Подача отменена':'Итог подтверждён','Фактически введено '+amount(o.actual)+'.','green');
+  html+=field(isBolus?'bolus-amount':'tbr-rate',isBolus?'Количество, ЕД':'Скорость, ЕД/ч','','Предел Trio: '+fmt(isBolus?state.maxBolus:state.maxBasal)+(isBolus?' ЕД':' ЕД/ч'));
+  if(!isBolus)html+='<label class="field" for="tbr-duration"><span>Длительность</span><select id="tbr-duration"><option value="30">30 минут</option><option value="60">1 час</option><option value="90">1 час 30 минут</option><option value="120">2 часа</option></select></label>';
+  html+='<div id="entry-error" class="input-error" role="alert"></div>'+(block?notice('Новая подача пока недоступна',block):'')+button(isBolus?'Подать болюс':'Установить временный базал',isBolus?'submitBolus':'submitTbr','',true);
+ }else{
+  html+='<div class="card"><p class="small muted">'+(isBolus?'Запрошено':'Запрошенная скорость')+'</p><div class="metric">'+fmt(isBolus?o.requested:o.rate)+' <small>'+(isBolus?'ЕД':'ЕД/ч')+'</small></div><p class="small muted">'+(isBolus?(o.actual===null?'Введённое количество пока неизвестно.':'Последний счётчик помпы: '+amount(o.actual)):'Длительность · '+o.duration+' минут')+'</p></div>';
+  html+=notice(o.status==='unknown'?'Ответ потерян':o.status==='active'?'Подача продолжается':'Ожидаем ответ',o.status==='unknown'?'Проверим прежний запрос по истории. Повторная подача не отправляется.':o.status==='active'?'Итог появится после завершения подачи.':waitingText(),o.status==='active'?'green':'amber');
+  html+=button(isBolus?'Отменить болюс':'Отменить временный базал',isBolus?'cancelBolus':'cancelTbr','danger',o.status==='cancelling')+button('Проверить историю','readHistory','secondary',state.reading);
+ }
+ return html+link('История подачи','history')+link('К обзору помпы','overview');
+}
+function profile(){
+ const pending=busy()&&['writeProfile','selectProfile'].includes(state.pending.kind);
+ return '<h2>Профили помпы</h2><p class="subtitle">Активен: '+state.profile+'</p><label class="field" for="profile-choice"><span>Профиль для записи или выбора</span><select id="profile-choice">'+['Основной','Выходной'].map(x=>'<option '+(x===state.selected?'selected':'')+'>'+x+'</option>').join('')+'</select></label>'+
+ notice(state.profileStatus==='unknown'?'Результат неизвестен':state.profileStatus==='reading'?'Читаем профиль':pending?'Проверяем помпу':state.matches[state.selected]?'Расписание совпадает':'Расписание отличается',state.profileStatus==='unknown'?'Сначала прочитаем расписание и активный профиль. Запись автоматически не повторяется.':state.profileStatus==='reading'?'Настройки не меняются.':pending?waitingText():state.matches[state.selected]?'Расписание прочитано из помпы и сравнено с Trio.':'Расписание Trio можно записать в выбранный профиль помпы.',state.matches[state.selected]&&!pending?'green':'amber')+
+ '<div class="card"><h3>Расписание из Trio</h3><table class="profile-table"><thead><tr><th>С</th><th>ЕД/ч</th></tr></thead><tbody><tr><td>00:00</td><td>0,70</td></tr><tr><td>06:00</td><td>0,85</td></tr><tr><td>22:00</td><td>0,70</td></tr></tbody></table></div>'+
+ button('Записать профиль Trio в помпу','writeProfile','',busy())+button('Сделать профиль активным','selectProfile','secondary',busy()||state.selected===state.profile)+button('Прочитать профиль из помпы','readProfile','neutral',busy())+link('К обзору помпы','overview');
+}
+function history(){
+ return '<h2>История подачи</h2><p class="subtitle">Сегодня · события помпы</p>'+(!state.fresh?notice('Есть неподтверждённые данные','Неизвестное количество не считается нулём.'):'')+
+ '<div class="card">'+(state.events.length?state.events.map(e=>'<article class="event" data-event-id="'+e.id+'"><div class="row"><strong>'+({bolus:'Болюс',tbr:'Временный базал',stop:'Остановка',resume:'Возобновление'}[e.kind])+'</strong><span class="tiny muted">'+e.time+'</span></div><p class="tiny muted">'+({complete:'Количество подтверждено',cancelled:'Отменён · итог подтверждён',pending:'Ожидается ответ',active:'Подача продолжается',unknown:'Количество неизвестно',confirmed:'Состояние подтверждено'}[e.status])+'</p>'+(['bolus','tbr'].includes(e.kind)?'<div class="amounts"><div><span>'+(e.kind==='bolus'?'Запрошено':'Запрошенная скорость')+'</span><b>'+(e.kind==='bolus'?amount(e.requested):fmt(e.rate)+' ЕД/ч')+'</b></div><div><span>Фактически введено</span><b>'+amount(e.actual)+'</b></div></div>':'')+'</article>').join(''):'<p class="small muted">История ещё не получена.</p>')+'</div>'+button('Обновить историю','readHistory','secondary',state.reading);
+}
+function settings(){
+ return '<h2>Настройки Орех</h2><p class="subtitle">Помпа и настройки Trio</p>'+(state.message?notice('Сохранено',state.message,'green'):'')+
+ '<div class="section-label">В Trio</div>'+list([['Инсулин',state.insulin],['Максимальный болюс',fmt(state.maxBolus)+' ЕД'],['Максимальная скорость',fmt(state.maxBasal)+' ЕД/ч']])+button('Изменить пределы Trio','limits','secondary')+button('Выбрать инсулин','insulin','neutral')+
+ '<div class="section-label">В помпе</div>'+list([['Часы iPhone','09:41'],['Часы помпы',state.clock==='same'?'09:41':'09:36'],['Сверка часов',{same:'Совпадают',different:'Разница 5 минут',pending:'Проверяем',unknown:'Результат неизвестен'}[state.clock]]])+
+ (state.clock==='unknown'?notice('Результат установки неизвестен','Нужно прочитать часы обратно. Запись автоматически не повторяется.'):state.clock==='pending'?notice('Проверяем часы',waitingText(),'blue'):'')+button('Установить время iPhone в помпе','clock','secondary',busy())+link('Диагностика Орех','diagnostics')+link('Подключение помпы','connect');
+}
+function connect(){
+ const step=state.connectStep;
+ if(step==='password'||step==='wrong')return '<h2>Пароль Bluetooth</h2><p class="subtitle">Помпа запросила пароль подключения.</p>'+notice(step==='wrong'?'Пароль не подошёл':'Посмотрите пароль в меню помпы',step==='wrong'?'Проверьте значение B/P в меню помпы.':'На помпах с этой функцией пароль обозначается B/P.',step==='wrong'?'amber':'blue')+'<div class="password-placeholder" aria-label="Место защищённого ввода пароля">Пароль из меню помпы</div>'+button('Вернуться к поиску','find','secondary');
+ if(step==='waiting'||step==='failed')return '<h2>Подключить Орех</h2><p class="subtitle">Помпа · Bluetooth</p><div class="pump-art" aria-hidden="true"><div class="pump-body"><div class="pump-screen">WALNUT</div><div class="pump-buttons"><i></i><i></i><i></i></div></div></div>'+notice(step==='failed'?'Помпа не отвечает':'Держите помпу рядом',step==='failed'?'Проверьте, что она доступна для подключения.':'Соединение будет общим для всех экранов Орех в Trio.','blue')+button('Найти помпу','find');
+ return '<h2>'+(step==='connected'?'Помпа подключена':'Помпа найдена')+'</h2><p class="subtitle">Сверьте модель на корпусе помпы.</p>'+list([['Модель','Помпа'],['Версия',step==='connected'?'1.1.2.0':'Будет прочитана'],['Соединение',step==='connected'?'Установлено':step==='connecting'?'Подключаемся':'Ожидает подключения']])+
+ (step==='connected'?notice('Соединение установлено','Состояние, история и профиль будут получены через это подключение.','green'):'')+button(step==='connected'?'Открыть обзор Орех':'Подключить',step==='connected'?'goOverview':'pair','',step==='connecting')+(step==='connected'?button('Получить сведения и историю','readHistory','secondary',state.reading):'');
+}
+function recovery(){
+ const done=!unresolved()&&state.fresh;
+ return '<h2>'+(done?'Результат уточнён':'Проверка после обрыва')+'</h2><p class="subtitle">Прежняя команда остаётся в истории.</p>'+
+ (state.delivery==='suspended'?notice('Подача остановлена','Остановка подтверждена. Количество прежней подачи проверяется отдельно.'):'')+
+ notice(done?'История принята Trio':state.reading?'Читаем историю':'Нужен результат помпы',done?'Подтверждённое количество сохранено без повторной подачи.':state.reading?'Сопоставляем события с прежним запросом.':'Новый болюс и временный базал ждут сверки прошлой операции.',done?'green':'amber')+
+ (state.bolus?list([['Запрошенный болюс',amount(state.bolus.requested)],['Подтверждённый итог',['complete','cancelled'].includes(state.bolus.status)?amount(state.bolus.actual):'Неизвестен']]):'')+
+ (busy()?notice('Ожидаем ответ',waitingText(),'blue'):'')+button('Проверить историю','readHistory','secondary',state.reading)+
+ (state.bolus&&!['complete','cancelled'].includes(state.bolus.status)?button('Отменить болюс','cancelBolus','neutral',state.pending?.kind==='cancelBolus'&&busy()):'')+
+ (state.tbr&&!['complete','cancelled'].includes(state.tbr.status)?button('Отменить временный базал','cancelTbr','neutral',state.pending?.kind==='cancelTbr'&&busy()):'')+
+ (state.delivery!=='suspended'?button('Остановить подачу','stop','danger',state.pending?.kind==='stop'&&busy()):'')+link('К обзору помпы','overview');
+}
+function diagnostics(){return '<h2>Диагностика Орех</h2><p class="subtitle">Настройки помпы · Trio</p>'+notice(state.connected?'Соединение активно':'Помпа не отвечает','Используется общее подключение модуля Орех.',state.connected?'blue':'amber')+list([['Модель','Помпа'],['Версия','1.1.2.0'],['Соединение',state.connected?'Подключено':'Нет ответа'],['История',state.fresh?'1 минуту назад':'Требует обновления'],['Команда',state.pending?{bolus:'Болюс',cancelBolus:'Отмена болюса',tbr:'Временный базал',cancelTbr:'Отмена базала',stop:'Остановка',resume:'Возобновление',writeProfile:'Запись профиля',selectProfile:'Выбор профиля',clock:'Часы'}[state.pending.kind]:'Нет'],['Подача',state.delivery==='suspended'?'Остановлена':state.delivery==='unknown'?'Неизвестна':'Включена']])+button('Обновить историю и состояние','readHistory','secondary',state.reading)+link('К обзору помпы','overview');}
+const renderers={overview,bolus:()=>operation('bolus'),tbr:()=>operation('tbr'),profile,history,settings,connect,recovery,diagnostics};
+function render(){
+ $('screen').innerHTML=renderers[state.screen]();$('phone-title').textContent=screens[state.screen][0];$('preview-kind').textContent='Trio · '+screens[state.screen][0];
+ $('screens').innerHTML=Object.entries(screens).map(([key,[title,copy]],i)=>'<button type="button" data-screen="'+key+'" '+(key===state.screen?'aria-current="page"':'')+'><span class="nav-number">'+String(i+1).padStart(2,'0')+'</span><span><strong>'+title+'</strong><small>'+copy+'</small></span></button>').join('');
+ const [title,copy,rule]=explanation[state.screen];$('annotation-title').textContent=title;$('annotation-copy').textContent=copy;$('annotation-rule').textContent=rule;
+ $('scenario').innerHTML=(state.scenario==='current'?'<option value="current">Текущее состояние</option>':'')+presets[state.screen].map(([key,label])=>'<option value="'+key+'" '+(key===state.scenario?'selected':'')+'>'+label+'</option>').join('');
+ let controls='';
+ if(state.screen==='connect'&&['found','connecting','password','wrong'].includes(state.connectStep))controls+='<button class="scenario-action" data-outcome="connected" type="button">Помпа подтвердила соединение</button><button class="scenario-action" data-outcome="password" type="button">Помпа запросила пароль</button><button class="scenario-action" data-outcome="wrong" type="button">Помпа отклонила пароль</button>';
+ if(reviewKind())controls+=field('actual-amount','Количество из истории помпы, ЕД',reviewKind()==='bolus'?'0.65':'0.24');
+ if(state.pending){controls+='<button class="scenario-action" data-outcome="verified" type="button">Получен подтверждённый итог</button><button class="scenario-action" data-outcome="lost" type="button">Ответ потерян</button>';if(state.pending.kind==='bolus'&&state.pending.phase==='pending')controls+='<button class="scenario-action" data-outcome="progress" type="button">Получен промежуточный счётчик</button>';}
+ if(state.bolus?.status==='active'&&!state.pending)controls+='<button class="scenario-action" data-outcome="finishBolus" type="button">История подтвердила итог болюса</button>';
+ if(state.reading||!state.fresh||unresolved())controls+='<button class="scenario-action" data-outcome="history" type="button">'+(reviewKind()?'История: подача завершена':'История и состояние получены')+'</button>';
+ if(state.profileStatus==='reading')controls+='<button class="scenario-action" data-outcome="profileRead" type="button">Расписание прочитано и совпало</button>';
+ $('outcomes').innerHTML=controls;validate();
+}
+function validate(){const b=$('bolus-amount'),t=$('tbr-rate'),input=b||t;if(!input)return;const n=Number(input.value),max=b?state.maxBolus:state.maxBasal,valid=input.value!==''&&Number.isFinite(n)&&(b?n>0:n>=0)&&n<=max;const el=document.querySelector('[data-action="'+(b?'submitBolus':'submitTbr')+'"]');el.disabled=!valid||!!blocked();$('entry-error').textContent=input.value!==''&&!valid?'Введите значение '+(b?'больше нуля':'от нуля')+' до '+fmt(max)+(b?' ЕД.':' ЕД/ч.') : '';}
+function openDialog(kind,params={}){
+ state.dialog={kind,...params};
+ const defs={
+ bolus:['Подать '+amount(params.requested)+'?','Количество появится в истории как выполненное после подтверждения помпы.','Подать болюс'],
+ cancelBolus:['Отменить текущий болюс?','После отмены нужно получить фактически введённое количество.','Отменить болюс'],
+ tbr:['Установить временный базал?',fmt(params.rate)+' ЕД/ч на '+params.duration+' минут. Затем помпа вернётся к активному профилю.','Установить'],
+ cancelTbr:['Отменить временный базал?','Помпа вернётся к активному профилю. Состояние и количество будут проверены.','Отменить временный базал'],
+ stop:['Остановить подачу?','Остановка будет показана после подтверждения помпы.','Остановить подачу'],
+ resume:['Возобновить подачу?','Помпа продолжит подачу по активному профилю. Дождитесь подтверждения состояния.','Возобновить подачу'],
+ writeProfile:['Записать профиль Trio в помпу?','Расписание в профиле «'+state.selected+'» будет заменено. После записи Trio прочитает его обратно.','Записать профиль'],
+ selectProfile:['Сделать профиль активным?','Помпа будет использовать расписание «'+state.selected+'». Изменение требует подтверждения.','Выбрать профиль'],
+ clock:['Установить время iPhone?','В помпу будет записано 09:41. Затем Trio прочитает часы обратно.','Установить время'],
+ limits:['Пределы Trio','Эти пределы сохраняются в Trio. Аппаратные ограничения помпы этой формой не меняются.','Сохранить в Trio'],
+ insulin:['Инсулин в помпе','Выберите инсулин для учёта его действия в Trio. Это локальная настройка.','Сохранить инсулин']};
+ const [title,copy,confirm]=defs[kind];$('dialog-title').textContent=title;$('dialog-copy').textContent=copy;$('dialog-confirm').textContent=confirm;$('dialog-confirm').className='action '+(['stop','cancelBolus','cancelTbr'].includes(kind)?'danger':'');$('dialog-error').textContent='';
+ $('dialog-fields').innerHTML=kind==='limits'?field('max-bolus','Максимальный болюс, ЕД',state.maxBolus)+field('max-basal','Максимальная скорость, ЕД/ч',state.maxBasal):kind==='insulin'?'<label class="field" for="insulin-choice"><span>Инсулин</span><select id="insulin-choice">'+['НовоРапид','Хумалог','Фиасп'].map(x=>'<option '+(x===state.insulin?'selected':'')+'>'+x+'</option>').join('')+'</select></label>':'';
+ $('confirmation').showModal();
+}
+function send(){
+ const d=state.dialog;if(!d)return;
+ if(['bolus','tbr','resume'].includes(d.kind)&&blocked(d.kind==='resume')){$('dialog-error').textContent='Сначала нужно уточнить состояние помпы.';return;}
+ if(d.kind==='limits'){const b=Number($('max-bolus').value),r=Number($('max-basal').value);if(!Number.isFinite(b)||!Number.isFinite(r)||b<=0||r<=0){$('dialog-error').textContent='Оба предела должны быть больше нуля.';return;}state.maxBolus=b;state.maxBasal=r;state.message='Пределы сохранены в Trio. Аппаратные настройки помпы не менялись.';}
+ else if(d.kind==='insulin'){state.insulin=$('insulin-choice').value;state.message='Инсулин сохранён в Trio.';}
+ else{
+  state.pending={...d,phase:'pending'};state.last='';
+  if(d.kind==='bolus'||d.kind==='tbr'){const id=addEvent({kind:d.kind,...d});state[d.kind]={...d,id,actual:null,status:'pending'};state.screen=d.kind;}
+  if(d.kind==='cancelBolus'){state.bolus.status='cancelling';state.screen='bolus';}
+  if(d.kind==='cancelTbr'){state.tbr.status='cancelling';state.screen='tbr';}
+  if(d.kind==='writeProfile'){state.pending.profile=state.selected;state.matches[state.selected]=false;state.profileStatus='writing';}
+  if(d.kind==='selectProfile'){state.pending.profile=state.selected;state.profileStatus='selecting';}
+  if(d.kind==='clock')state.clock='pending';
+ }
+ $('confirmation').close();state.dialog=null;state.scenario='current';render();announce('Действие показано. Ответ помпы задаётся отдельно.');
+}
+function actual(kind=reviewKind()){const input=$('actual-amount');if(!input)return null;const n=Number(input.value);if(input.value===''||!Number.isFinite(n)||n<0||(kind==='bolus'&&state.bolus&&!['complete','cancelled'].includes(state.bolus.status)&&n>state.bolus.requested)){announce('Введите корректное количество из истории, не больше запрошенного болюса.');return undefined;}return n;}
+function finishBolus(n,cancelled=false){if(n===null||n===undefined||!state.bolus)return false;state.bolus.actual=n;state.bolus.status=cancelled?'cancelled':'complete';Object.assign(currentEvent(state.bolus.id),{actual:n,status:state.bolus.status});return true;}
+function outcome(key){
+ state.scenario='current';
+ if(['connected','password','wrong'].includes(key)){state.connectStep=key;state.connected=key==='connected';render();return;}
+ if(key==='lost'){const p=state.pending;if(p){p.phase='unknown';if(['bolus','cancelBolus'].includes(p.kind)){state.bolus.status='unknown';currentEvent(state.bolus.id).status='unknown';}if(['tbr','cancelTbr'].includes(p.kind)){state.tbr.status='unknown';currentEvent(state.tbr.id).status='unknown';}if(['writeProfile','selectProfile'].includes(p.kind))state.profileStatus='unknown';if(p.kind==='clock')state.clock='unknown';}state.fresh=false;render();return;}
+ if(key==='progress'){const n=actual();if(n===null||n===undefined)return;state.bolus.actual=n;state.bolus.status='active';currentEvent(state.bolus.id).status='active';state.pending=null;render();return;}
+ if(key==='finishBolus'){if(!finishBolus(actual()))return;state.fresh=true;render();return;}
+ if(key==='profileRead'){state.matches[state.selected]=true;state.profileStatus='match';if(state.pending&&['writeProfile','selectProfile'].includes(state.pending.kind))state.pending=null;render();return;}
+ if(key==='history'){
+  const n=actual();if(n===undefined)return;
+  const kind=reviewKind();
+  if(kind==='bolus'){if(!finishBolus(n,state.pending?.kind==='cancelBolus'))return;if(state.pending&&['bolus','cancelBolus'].includes(state.pending.kind))state.pending=null;}
+  if(kind==='tbr'){if(n===null)return;state.tbr.actual=n;state.tbr.status=state.pending?.kind==='cancelTbr'?'cancelled':'complete';Object.assign(currentEvent(state.tbr.id),{actual:n,status:state.tbr.status});if(state.pending&&['tbr','cancelTbr'].includes(state.pending.kind))state.pending=null;}
+  state.connected=true;state.hasSnapshot=true;state.reading=false;state.fresh=!unresolved();if(state.delivery==='unknown'&&!unresolved())state.delivery='running';state.last='История получена и принята Trio.';render();return;
+ }
+ if(key==='verified'&&state.pending){
+  const p=state.pending;
+  if(['bolus','cancelBolus'].includes(p.kind)){if(!finishBolus(actual(),p.kind==='cancelBolus'))return;}
+  if(p.kind==='tbr'){state.tbr.status='active';currentEvent(state.tbr.id).status='active';}
+  if(p.kind==='cancelTbr'){const n=actual();if(n===undefined||n===null)return;state.tbr.actual=n;state.tbr.status='cancelled';Object.assign(currentEvent(state.tbr.id),{actual:n,status:'cancelled'});}
+  if(p.kind==='stop'){state.delivery='suspended';state.last='Подача остановлена';addEvent({kind:'stop',status:'confirmed'});}
+  if(p.kind==='resume'){state.delivery='running';state.last='Подача возобновлена';addEvent({kind:'resume',status:'confirmed'});}
+  if(p.kind==='writeProfile'){state.matches[p.profile]=true;state.profileStatus='match';}
+  if(p.kind==='selectProfile'){state.profile=p.profile;state.profileStatus=state.matches[p.profile]?'match':'different';}
+  if(p.kind==='clock'){state.clock='same';state.message='Часы помпы прочитаны повторно и совпадают с iPhone.';}
+  state.pending=null;state.connected=true;if(['bolus','cancelBolus','cancelTbr'].includes(p.kind)&&!unresolved())state.fresh=true;
+  render();announce('Показан отдельный подтверждённый итог помпы.');
+ }
+}
+document.addEventListener('input',e=>{if(['bolus-amount','tbr-rate'].includes(e.target.id))validate();});
+document.addEventListener('change',e=>{if(e.target.id==='profile-choice'){state.selected=e.target.value;render();}});
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('[data-screen],[data-go]');if(nav){go(nav.dataset.screen||nav.dataset.go);return;}
+ const reply=e.target.closest('[data-outcome]');if(reply){outcome(reply.dataset.outcome);return;}
+ const a=e.target.closest('[data-action]');if(!a||a.disabled)return;
+ switch(a.dataset.action){
+ case 'goBolus':go('bolus');break;case 'goTbr':go('tbr');break;case 'goOverview':go('overview');break;case 'goRecovery':go('recovery');break;
+ case 'submitBolus':if(!blocked())openDialog('bolus',{requested:Number($('bolus-amount').value)});break;
+ case 'submitTbr':if(!blocked())openDialog('tbr',{rate:Number($('tbr-rate').value),duration:Number($('tbr-duration').value)});break;
+ case 'cancelBolus':if(state.bolus)openDialog('cancelBolus');break;case 'cancelTbr':if(state.tbr)openDialog('cancelTbr');break;
+ case 'stop':case 'resume':case 'writeProfile':case 'selectProfile':case 'clock':case 'limits':case 'insulin':openDialog(a.dataset.action);break;
+ case 'readHistory':state.reading=true;go('recovery');break;
+ case 'readProfile':state.profileStatus='reading';state.scenario='current';render();break;
+ case 'find':state.connectStep='found';state.connected=false;state.fresh=false;state.hasSnapshot=false;state.scenario='current';render();break;
+ case 'pair':state.connectStep='connecting';state.scenario='current';render();break;
+ }
+});
+$('scenario').addEventListener('change',e=>{if(e.target.value!=='current')preset(state.screen,e.target.value);});
+$('phone-back').addEventListener('click',e=>{e.preventDefault();go('overview');});
+$('dialog-confirm').addEventListener('click',send);$('dialog-dismiss').addEventListener('click',()=>{$('confirmation').close();state.dialog=null;});$('confirmation').addEventListener('cancel',()=>{state.dialog=null;});
+$('theme').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').setAttribute('aria-pressed',String(dark));$('theme').textContent=dark?'Светлая тема':'Тёмная тема';});
+render();
+</script></body></html>

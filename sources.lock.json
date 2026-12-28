@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "lockedAt": "2026-11-02",
+  "sources": [
+    {
+      "id": "apexkit",
+      "url": "https://github.com/JetFoxy/apexkit.git",
+      "ref": "refs/heads/main",
+      "commit": "80fc0171b9be4eb17371453a408817632482de4f",
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "paths": [
+        "/LICENSE",
+        "/README.md",
+        "/project.yml",
+        "/Sources/",
+        "/Tests/",
+        "/ApexKit.xcodeproj/"
+      ],
+      "role": "MIT adaptations of framing, CRC, read/control formats and BLE facts in Walnut; upstream PumpManager is not linked"
+    },
+    {
+      "id": "android-atc3",
+      "url": "https://github.com/russoturisto2026-create/aaps-apex-driver.git",
+      "ref": "refs/heads/main",
+      "commit": "a09dc607db210e8745e7f6f331b4a8793236691a",
+      "license": "AGPL-3.0-only",
+      "licensePath": "LICENSE.txt",
+      "paths": [
+        "/LICENSE.txt",
+        "/README.md",
+        "/pump/atc3/",
+        "/core/data/src/main/kotlin/app/aaps/core/data/pump/defs/",
+        "/core/interfaces/src/main/kotlin/app/aaps/core/interfaces/pump/",
+        "/implementation/src/main/kotlin/app/aaps/implementation/pump/",
+        "/database/impl/src/main/kotlin/app/aaps/database/transactions/",
+        "/database/impl/src/test/kotlin/app/aaps/database/transactions/"
+      ],
+      "role": "Adaptation of command, authorization, status, profile and delivery-history behavior into Walnut Swift runtime; no Kotlin runtime linked",
+      "licenseVersionEvidence": "Pinned LICENSE.txt specifies version 3; no separate or-later grant found in README or atc3 source headers."
+    },
+    {
+      "id": "loopkit",
+      "url": "https://github.com/loopandlearn/LoopKit.git",
+      "ref": "refs/heads/trio-next-dev",
+      "commit": "15324ca44037c1755e8ab6a0b1579774c0ddf757",
+      "license": "MIT",
+      "licensePath": "LICENSE",
+      "paths": [
+        "/*",
+        "!/.env",
+        "!/.env.*"
+      ],
+      "role": "Standalone LoopKit/LoopKitUI dependency, pinned independently of the host application"
+    },
+    {
+      "id": "swiftcharts",
+      "url": "https://github.com/ivanschuetz/SwiftCharts.git",
+      "ref": "refs/heads/master",
+      "commit": "3d011f67eccb1ffa622fbfccb1348eed80309ae8",
+      "license": "Apache-2.0",
+      "licensePath": "LICENSE",
+      "paths": [
+        "/*"
+      ],
+      "role": "Pinned standalone LoopKitUI dependency; built from local source by the adapter"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+name: WalnutLoopKitAdapter
+options:
+  bundleIdPrefix: org.trioplus.walnut
+  deploymentTarget:
+    iOS: "17.6"
+  createIntermediateGroups: true
+projectReferences:
+  LoopKit:
+    path: ../../../.work/AdapterLoopKit/LoopKit.xcodeproj
+packages:
+  Walnut:
+    path: ../../..
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.6"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    CODE_SIGNING_ALLOWED: YES
+    CODE_SIGN_IDENTITY: "-"
+targets:
+  WalnutTestHost:
+    type: application
+    platform: iOS
+    sources:
+      - path: ../TestHost
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.trioplus.walnut.testhost
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        CODE_SIGN_ENTITLEMENTS: ../TestHost/TestHost.entitlements
+        SUPPORTED_PLATFORMS: iphonesimulator
+  WalnutLoopKitAdapter:
+    type: framework
+    platform: iOS
+    sources:
+      - path: ../../../ios/WalnutLoopKitAdapter/Sources
+    dependencies:
+      - target: LoopKit/LoopKit
+      - target: LoopKit/LoopKitUI
+      - package: Walnut
+        product: WalnutProtocol
+      - package: Walnut
+        product: WalnutState
+    postBuildScripts:
+      - name: Embed Walnut resource bundle
+        script: |
+          set -eu
+          /usr/bin/ditto "$BUILT_PRODUCTS_DIR/Walnut_WalnutProtocol.bundle" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Walnut_WalnutProtocol.bundle"
+        inputFiles:
+          - $(BUILT_PRODUCTS_DIR)/Walnut_WalnutProtocol.bundle
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Walnut_WalnutProtocol.bundle
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.trioplus.walnut.adapter
+        GENERATE_INFOPLIST_FILE: YES
+        SKIP_INSTALL: YES
+  WalnutLoopKitAdapterTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ../../../ios/WalnutLoopKitAdapter/Tests
+    dependencies:
+      - target: WalnutTestHost
+      - target: WalnutLoopKitAdapter
+      - target: LoopKit/LoopKit
+      - target: LoopKit/LoopKitUI
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.trioplus.walnut.adapter-tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/WalnutTestHost.app/WalnutTestHost
+        BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  WalnutLoopKitAdapter:
+    build:
+      targets:
+        WalnutTestHost: all
+        WalnutLoopKitAdapter: all
+        WalnutLoopKitAdapterTests: [test]
+    test:
+      targets:
+        - WalnutLoopKitAdapterTests

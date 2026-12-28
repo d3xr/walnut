@@ -1,0 +1,131 @@
+{
+  "duration": 1800,
+  "priorActive": {
+    "actualStartClock": {
+      "day": 2,
+      "hour": 21,
+      "minute": 30,
+      "month": 12,
+      "second": 0,
+      "year": 2026
+    },
+    "deliveredUnits": 0,
+    "durationMinutes": 30,
+    "pumpClock": {
+      "day": 2,
+      "hour": 21,
+      "minute": 30,
+      "month": 12,
+      "second": 0,
+      "year": 2026
+    },
+    "rate": 0
+  },
+  "priorTerminal": {
+    "actualStartClock": {
+      "day": 2,
+      "hour": 21,
+      "minute": 30,
+      "month": 12,
+      "second": 0,
+      "year": 2026
+    },
+    "deliveredUnits": 0,
+    "durationMinutes": 30,
+    "endClock": {
+      "day": 2,
+      "hour": 22,
+      "minute": 1,
+      "month": 12,
+      "second": 0,
+      "year": 2026
+    },
+    "pumpClock": {
+      "day": 2,
+      "hour": 21,
+      "minute": 30,
+      "month": 12,
+      "second": 0,
+      "year": 2026
+    },
+    "rate": 0,
+    "resultCode": 1
+  },
+  "rateSteps": 80,
+  "reads": [
+    {
+      "active": false,
+      "at": 817932314.97252,
+      "completed": [
+        49,
+        0,
+        8,
+        33,
+        11,
+        39
+      ],
+      "inactiveStatusConfirmedAt": 817932314.97252,
+      "pumpClock": {
+        "day": 2,
+        "hour": 22,
+        "minute": 25,
+        "month": 12,
+        "second": 0,
+        "year": 2026
+      },
+      "quiet": false,
+      "sourceLine": 2607
+    },
+    {
+      "active": false,
+      "at": 817932332.432885,
+      "completed": [
+        49,
+        0,
+        38,
+        12,
+        11,
+        33,
+        8,
+        3,
+        4
+      ],
+      "inactiveStatusConfirmedAt": null,
+      "pumpClock": {
+        "day": 2,
+        "hour": 22,
+        "minute": 25,
+        "month": 12,
+        "second": 0,
+        "year": 2026
+      },
+      "quiet": true,
+      "sourceLine": 2609
+    },
+    {
+      "active": false,
+      "at": 817932545.082154,
+      "completed": [
+        49,
+        0,
+        38,
+        12,
+        11,
+        33,
+        8
+      ],
+      "inactiveStatusConfirmedAt": null,
+      "pumpClock": {
+        "day": 2,
+        "hour": 22,
+        "minute": 29,
+        "month": 12,
+        "second": 0,
+        "year": 2026
+      },
+      "quiet": true,
+      "sourceLine": 2611
+    }
+  ],
+  "sentAt": 817932316.468841
+}

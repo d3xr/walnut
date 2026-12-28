@@ -1,0 +1,522 @@
+{
+  "sourceSHA256": {
+    "trio-28-apex-journal.json": "5bad3d32341270ed13668c1237c29b4611d27a80b287c19f4d52cb794f6891fb",
+    "trio-28-apex-readbacks.jsonl": "b8965d84b4911cbd99fb5af12d974e78910d38a8bf966bb2b76defc9ed93f006",
+    "open-switch-journal-stopped.json": "a8462a5337aa1e29fed68403bd8bfbda822d281beb24aa009623894fcf043bda",
+    "journal-before.json": "5c392dbf1c5c58a172f5b05e855d870e25c5baad532dd5224c70f9e0ee31756e"
+  },
+  "operations": [
+    {
+      "acceptedAt": 817310613.393772,
+      "completedAt": 817310631.225966,
+      "confirmedSteps": 6,
+      "createdAt": 817310603.843582,
+      "historyKey": "1a0b19102400:40:1800",
+      "parameters": {
+        "durationSeconds": 1800,
+        "rateSteps": 40,
+        "requestedSteps": 0
+      },
+      "phase": "confirmed",
+      "pumpTime": 817306500,
+      "sentAt": 817310613.29435
+    },
+    {
+      "acceptedAt": 817754909.138335,
+      "completedAt": 817754909.76842,
+      "confirmedSteps": 0,
+      "createdAt": 817754854.386502,
+      "historyKey": "1a0b1e0d3200:0:7200",
+      "parameters": {
+        "durationSeconds": 7200,
+        "rateSteps": 0,
+        "requestedSteps": 0
+      },
+      "phase": "confirmed",
+      "pumpTime": 817728600,
+      "sentAt": 817754908.943635
+    },
+    {
+      "acceptedAt": 817755113.253009,
+      "completedAt": 817755113.686556,
+      "confirmedSteps": 0,
+      "createdAt": 817755102.863894,
+      "historyKey": "1a0b1e0d3500:0:7200",
+      "parameters": {
+        "durationSeconds": 7200,
+        "rateSteps": 0,
+        "requestedSteps": 0
+      },
+      "phase": "confirmed",
+      "pumpTime": 817728780,
+      "sentAt": 817755113.11284
+    }
+  ],
+  "history": [
+    {
+      "active": false,
+      "actualEndDate": 817307100,
+      "deliveredSteps": 6,
+      "finality": "cancelled",
+      "plannedDuration": 1800,
+      "rateSteps": 40,
+      "rawClockKey": "1a0b19102400",
+      "startDate": 817306560
+    },
+    {
+      "active": true,
+      "deliveredSteps": 0,
+      "finality": "unknown",
+      "plannedDuration": 7200,
+      "rateSteps": 0,
+      "rawClockKey": "1a0b1e0d3200",
+      "startDate": 817728600
+    },
+    {
+      "active": false,
+      "actualEndDate": 817736040,
+      "deliveredSteps": 0,
+      "finality": "completed",
+      "plannedDuration": 7200,
+      "rateSteps": 0,
+      "rawClockKey": "1a0b1e0d3500",
+      "startDate": 817728780
+    }
+  ],
+  "readbacks": [
+    {
+      "sourceLine": 5,
+      "at": "2026-11-25T14:43:23Z",
+      "event": "command-prepared",
+      "kind": "tempBasal",
+      "phase": "prepared"
+    },
+    {
+      "sourceLine": 6,
+      "at": "2026-11-25T14:43:33Z",
+      "event": "transmission-started",
+      "kind": "tempBasal",
+      "phase": "transmissionStarted"
+    },
+    {
+      "sourceLine": 7,
+      "at": "2026-11-25T14:43:33Z",
+      "event": "write-completed",
+      "kind": "tempBasal",
+      "phase": "transmissionStarted"
+    },
+    {
+      "sourceLine": 8,
+      "at": "2026-11-25T14:43:43Z",
+      "event": "command-failed",
+      "kind": "tempBasal",
+      "phase": "uncertain"
+    },
+    {
+      "sourceLine": 169,
+      "at": "2026-11-25T21:31:36Z",
+      "event": "read-failed",
+      "readback": {
+        "outcome": "stop-timeout",
+        "stage": "connection"
+      }
+    },
+    {
+      "sourceLine": 1529,
+      "at": "2026-11-30T18:11:15Z",
+      "event": "temp-basal-readback",
+      "readback": {
+        "completed": [
+          49,
+          0,
+          8,
+          33,
+          39
+        ],
+        "finishedRead": false,
+        "interrupted": {
+          "declared": 0,
+          "frames": 0,
+          "reason": "timeout",
+          "request": 10,
+          "stage": "reading"
+        },
+        "openStarts": [
+          "1a0b19110b13",
+          "1a0b1e0d3200"
+        ],
+        "planned": [
+          49,
+          0,
+          8,
+          33,
+          39,
+          10,
+          11,
+          1,
+          12,
+          3,
+          4
+        ],
+        "seriesStarts": [
+          "1a0b1e0c1300",
+          "1a0b1e011e00",
+          "1a0b19102400",
+          "1a0b14100300",
+          "1a0b14043200",
+          "1a0b13112600",
+          "1a0b13110d00",
+          "1a0b13110500"
+        ],
+        "statusActive": true,
+        "statusClock": "30.11.2026 13:51:00"
+      }
+    },
+    {
+      "sourceLine": 1530,
+      "at": "2026-11-30T18:11:16Z",
+      "event": "read-partial",
+      "readback": {
+        "declared": 0,
+        "frames": 0,
+        "outcome": "stop-timeout",
+        "stage": "read-0A"
+      }
+    },
+    {
+      "sourceLine": 1537,
+      "at": "2026-11-30T18:14:31Z",
+      "event": "temp-basal-readback",
+      "readback": {
+        "actualStart": "1a0b1e0c1300",
+        "completed": [
+          49,
+          0,
+          8,
+          33,
+          39,
+          10,
+          11,
+          1,
+          12,
+          3,
+          4,
+          38
+        ],
+        "deliveredSteps": 1,
+        "durationMinutes": 30,
+        "end": "30.11.2026 12:20:00",
+        "finishedRead": true,
+        "legacyStart": "1a0b1e0c1300",
+        "openStarts": [
+          "1a0b19110b13",
+          "1a0b1e0d3200",
+          "1a0b1e0d3500"
+        ],
+        "planned": [
+          49,
+          0,
+          8,
+          33,
+          39,
+          10,
+          11,
+          1,
+          12,
+          3,
+          4
+        ],
+        "result": 3,
+        "seriesStarts": [
+          "1a0b1e0d3200",
+          "1a0b1e0c1300",
+          "1a0b1e011e00",
+          "1a0b19102400",
+          "1a0b14100300",
+          "1a0b14043200",
+          "1a0b13112600",
+          "1a0b13110d00",
+          "1a0b13110500"
+        ],
+        "statusActive": true,
+        "statusClock": "30.11.2026 13:55:00"
+      }
+    },
+    {
+      "sourceLine": 1632,
+      "at": "2026-11-30T20:14:31Z",
+      "event": "temp-basal-readback",
+      "readback": {
+        "actualStart": "1a0b1e0d3500",
+        "completed": [
+          49,
+          0,
+          8,
+          33,
+          39,
+          11,
+          1,
+          12,
+          3,
+          4,
+          38
+        ],
+        "continuousClockAvailable": true,
+        "deliveredSteps": 0,
+        "durationMinutes": 120,
+        "end": "30.11.2026 15:54:00",
+        "finishedRead": true,
+        "inactiveStatusConfirmedAt": 1796069669.173126,
+        "legacyStart": "1a0b1e0d3500",
+        "openStarts": [
+          "1a0b19110b13",
+          "1a0b1e0d3200",
+          "1a0b1e0d3500"
+        ],
+        "planned": [
+          49,
+          0,
+          8,
+          33,
+          39,
+          11,
+          1,
+          12,
+          3,
+          4
+        ],
+        "result": 1,
+        "seriesStarts": [
+          "1a0b1e0d3500",
+          "1a0b1e0d3200",
+          "1a0b1e0c1300",
+          "1a0b1e011e00",
+          "1a0b19102400",
+          "1a0b14100300",
+          "1a0b14043200",
+          "1a0b13112600",
+          "1a0b13110d00",
+          "1a0b13110500"
+        ],
+        "statusActive": false,
+        "statusClock": "30.11.2026 15:56:00"
+      }
+    },
+    {
+      "sourceLine": 1806,
+      "at": "2026-12-01T04:27:13Z",
+      "event": "temp-basal-readback",
+      "readback": {
+        "completed": [
+          49,
+          0,
+          8,
+          33,
+          39,
+          11
+        ],
+        "finishedRead": true,
+        "interrupted": {
+          "declared": 0,
+          "frames": 0,
+          "reason": "timeout",
+          "request": 0,
+          "stage": "reading"
+        },
+        "openStarts": [
+          "1a0b19110b13",
+          "1a0b1e0d3200"
+        ],
+        "planned": [
+          49,
+          0,
+          8,
+          33,
+          39,
+          11,
+          1,
+          12,
+          3,
+          4
+        ],
+        "seriesStarts": [
+          "1a0b1e0d3500",
+          "1a0b1e0d3200",
+          "1a0b1e0c1300",
+          "1a0b1e011e00",
+          "1a0b19102400",
+          "1a0b14100300",
+          "1a0b14043200",
+          "1a0b13112600",
+          "1a0b13110d00",
+          "1a0b13110500"
+        ],
+        "statusActive": false,
+        "statusClock": "01.12.2026 00:08:19"
+      }
+    },
+    {
+      "sourceLine": 1807,
+      "at": "2026-12-01T04:27:13Z",
+      "event": "read-failed",
+      "readback": {
+        "declared": 0,
+        "frames": 0,
+        "outcome": "stop-timeout",
+        "stage": "read-00"
+      }
+    },
+    {
+      "sourceLine": 1808,
+      "at": "2026-12-01T04:27:36Z",
+      "event": "temp-basal-readback",
+      "readback": {
+        "completed": [
+          49,
+          0,
+          8,
+          33,
+          39,
+          11,
+          1,
+          12,
+          3,
+          4,
+          38
+        ],
+        "continuousClockAvailable": true,
+        "finishedRead": true,
+        "inactiveStatusConfirmedAt": 1796099254.957185,
+        "openStarts": [
+          "1a0b19110b13",
+          "1a0b1e0d3200"
+        ],
+        "planned": [
+          49,
+          0,
+          8,
+          33,
+          39,
+          11,
+          1,
+          12,
+          3,
+          4
+        ],
+        "seriesStarts": [
+          "1a0b1e0d3500",
+          "1a0b1e0d3200",
+          "1a0b1e0c1300",
+          "1a0b1e011e00",
+          "1a0b19102400",
+          "1a0b14100300",
+          "1a0b14043200",
+          "1a0b13112600",
+          "1a0b13110d00",
+          "1a0b13110500"
+        ],
+        "statusActive": false,
+        "statusClock": "01.12.2026 00:09:00"
+      }
+    }
+  ],
+  "counterAnchors": [
+    {
+      "capturedAt": 817777657.314229,
+      "previous": {
+        "basalSteps": 50,
+        "bolusSteps": 0,
+        "index": 1,
+        "tempBasalSteps": 0
+      },
+      "pumpClock": 817762140,
+      "today": {
+        "basalSteps": 710,
+        "bolusSteps": 256,
+        "day": 817689600,
+        "index": 0,
+        "tempBasalSteps": 21
+      }
+    },
+    {
+      "capturedAt": 817791755.948869,
+      "previous": {
+        "basalSteps": 864,
+        "bolusSteps": 256,
+        "day": 817689600,
+        "index": 1,
+        "tempBasalSteps": 21
+      },
+      "pumpClock": 817776240,
+      "today": {
+        "basalSteps": 4,
+        "bolusSteps": 0,
+        "day": 817776000,
+        "index": 0,
+        "tempBasalSteps": 0
+      }
+    },
+    {
+      "capturedAt": 817792056.668094,
+      "previous": {
+        "basalSteps": 864,
+        "bolusSteps": 256,
+        "day": 817689600,
+        "index": 1,
+        "tempBasalSteps": 21
+      },
+      "pumpClock": 817776540,
+      "today": {
+        "basalSteps": 6,
+        "bolusSteps": 0,
+        "day": 817776000,
+        "index": 0,
+        "tempBasalSteps": 0
+      }
+    }
+  ],
+  "boluses": [
+    {
+      "rawClockKey": "1a0b011429:ordinal:0",
+      "date": 815247660,
+      "requestedSteps": 280,
+      "deliveredSteps": 280
+    },
+    {
+      "rawClockKey": "1a0b101414:ordinal:0",
+      "date": 816542400,
+      "requestedSteps": 1,
+      "deliveredSteps": 1
+    },
+    {
+      "rawClockKey": "1a0b131106:ordinal:0",
+      "date": 816789960,
+      "requestedSteps": 80,
+      "deliveredSteps": 80
+    },
+    {
+      "rawClockKey": "1a0b191106:ordinal:0",
+      "date": 817308360,
+      "requestedSteps": 1,
+      "deliveredSteps": 1
+    },
+    {
+      "rawClockKey": "1a0b191107:ordinal:0",
+      "date": 817308420,
+      "requestedSteps": 11,
+      "deliveredSteps": 11
+    },
+    {
+      "rawClockKey": "1a0b1e0c36:ordinal:0",
+      "date": 817725240,
+      "requestedSteps": 80,
+      "deliveredSteps": 80
+    },
+    {
+      "rawClockKey": "1a0b1e0d12:ordinal:0",
+      "date": 817726680,
+      "requestedSteps": 176,
+      "deliveredSteps": 176
+    }
+  ]
+}

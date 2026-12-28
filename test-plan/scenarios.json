@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-09",
+  "runtimeBaseline": "32be27b01990801cfa1d22b4469a6b549538a12b",
+  "meaning": "implemented means named test code exists, not that pump support is validated; run evidence is separate",
+  "scenarios": [
+    {
+      "id": "P01",
+      "level": "core",
+      "state": "implemented",
+      "given": "Входящие пакеты",
+      "when": "Разбиение, склейка, вариант длины A5",
+      "expect": "Одинаковые кадры при разных границах входа",
+      "testRefs": [
+        "Tests/WalnutProtocolTests/ReceivedFramesTests.swift#testSplitAndConcatenatedPackets",
+        "Tests/WalnutProtocolTests/ReceivedFramesTests.swift#testA5LengthConvention"
+      ]
+    },
+    {
+      "id": "P02",
+      "level": "core",
+      "state": "implemented",
+      "given": "Повреждённые данные",
+      "when": "CRC, короткая длина, переполнение буфера",
+      "expect": "Повреждение отклоняется, данные не угадываются",
+      "testRefs": [
+        "Tests/WalnutProtocolTests/ReceivedFramesTests.swift#testPublishedCRCCheckValue",
+        "Tests/WalnutProtocolTests/ReceivedFramesTests.swift#testCorruptionIsRejectedAndNotSilentlyResynchronized",
+        "Tests/WalnutProtocolTests/ReceivedFramesTests.swift#testMalformedLengthAndOversizedInput"
+      ]
+    },
+    {
+      "id": "P03",
+      "level": "core",
+      "state": "implemented",
+      "given": "Неизвестная версия обмена",
+      "when": "Нераспознанная версия во входящем объекте",
+      "expect": "Не создаёт объект распознанной версии; аппаратная совместимость этим тестом не проверяется",
+      "testRefs": [
+        "Tests/WalnutProtocolTests/ReceivedFramesTests.swift#testUnknownVersionDoesNotBecomeCompatible"
+      ]
+    },
+    {
+      "id": "J01",
+      "level": "core",
+      "state": "implemented",
+      "given": "Намерение записано и передача начата",
+      "when": "ACK и completion без истории",
+      "expect": "Запрошенное количество не становится подтверждённой доставкой",
+      "testRefs": [
+        "Tests/WalnutStateTests/PumpStoreTests.swift#testAcknowledgmentAndCompletionAreNotRequestedDelivery"
+      ]
+    },
+    {
+      "id": "J02",
+      "level": "core",
+      "state": "implemented",
+      "given": "Команда могла дойти",
+      "when": "Перезапуск без окончательного результата",
+      "expect": "Неизвестный исход сохраняется; новая доза отклоняется, команды восстановления доступны",
+      "testRefs": [
+        "Tests/WalnutStateTests/PumpStoreTests.swift#testWrittenDoseRecoversUnknownAndAllowsRecoveryCommands"
+      ]
+    },
+    {
+      "id": "J03",
+      "level": "core",
+      "state": "implemented",
+      "given": "Намерение сохранено до отправки",
+      "when": "Перезапуск до записи или ошибка после rename",
+      "expect": "Неотправленное восстанавливается как notSent; устойчиво записанное начало передачи становится uncertain",
+      "testRefs": [
+        "Tests/WalnutStateTests/PumpStoreTests.swift#testPreparedIntentPersistsAndRecoversAsNotSent",
+        "Tests/WalnutStateTests/PumpStoreTests.swift#testFailureAfterRenamePoisonsInstanceAndReloadsDurableIntent"
+      ]
+    },
+    {
+      "id": "J04",
+      "level": "core",
+      "state": "implemented",
+      "given": "Частичная собственная или внешняя доставка",
+      "when": "История уточняет количество и затем повторяется",
+      "expect": "Сохраняется один ID; mutable уточняется до final без добавления дозы",
+      "testRefs": [
+        "Tests/WalnutStateTests/PumpStoreTests.swift#testUniqueHistoryUsesOwnStableIDAndPreservesAutomaticFlag",
+        "Tests/WalnutStateTests/PumpStoreTests.swift#testExternalMutableToFinalAndReplayKeepSameEventID"
+      ]
+    },
+    {
+      "id": "J05",
+      "level": "core",
+      "state": "implemented",
+      "given": "JSON-журнал",
+      "when": "Повреждение синтаксиса или логики",
+      "expect": "Журнал не загружается как нормальное состояние",
+      "testRefs": [
+        "Tests/WalnutStateTests/PumpStoreTests.swift#testReloadRejectsMalformedPersistedProfileArrays"
+      ]
+    },
+    {
+      "id": "J06",
+      "level": "core",
+      "state": "implemented",
+      "given": "Сохраняется изменение журнала",
+      "when": "Ошибка до или после rename",
+      "expect": "До rename память и диск прежние; после rename экземпляр требует reload и сохраняет устойчивое намерение",
+      "testRefs": [
+        "Tests/WalnutStateTests/PumpStoreTests.swift#testFailureBeforeRenameKeepsDiskAndMemoryUnchanged",
+        "Tests/WalnutStateTests/PumpStoreTests.swift#testFailureAfterRenamePoisonsInstanceAndReloadsDurableIntent"
+      ]
+    },
+    {
+      "id": "J07",
+      "level": "core",
+      "state": "implemented",
+      "given": "Неизвестная предыдущая подача",
+      "when": "Запрос новой дозы и отдельный запрос отмены",
+      "expect": "Новая доза запрещена; проверенный cancel/suspend имеет отдельный путь и не снимает неизвестность без доказательств",
+      "testRefs": [
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testUnknownTransmissionIsNotRetriedAndSuspendRecoveryRemainsAvailable"
+      ]
+    },
+    {
+      "id": "A01",
+      "level": "adapter",
+      "state": "implemented",
+      "given": "Нативный manager",
+      "when": "Чужой offline rawState или состояние без схемы",
+      "expect": "Состояние другого manager не восстанавливается как Walnut",
+      "testRefs": [
+        "ios/WalnutLoopKitAdapter/Tests/WalnutPumpManagerTests.swift#testForeignStateCannotRestoreTheNativeManager"
+      ]
+    },
+    {
+      "id": "A02",
+      "level": "adapter",
+      "state": "implemented",
+      "given": "Нативный manager с корректным состоянием и fake transport",
+      "when": "Болюс, TBR, отмена, остановка и возобновление",
+      "expect": "Команды доходят до транспорта и результата; ACK отдельно от фактической доставки",
+      "testRefs": [
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testBolusPersistsBeforeWriteAndAcknowledgementDoesNotCreateFinalDelivery",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testTemporaryBasalAndZeroDurationCancellationUseRealCommandsAndReadback",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testSuspendAndResumeRequireMatchingPumpStatus",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testCancellationWithoutBolusAcknowledgementTimesOutAndCompletesBothOperations"
+      ]
+    },
+    {
+      "id": "T01",
+      "level": "transport",
+      "state": "planned",
+      "given": "Полнофункциональный Walnut-модуль в тестовой Trio",
+      "when": "Connect, refresh, команда управления, reconnect и открытие диагностики",
+      "expect": "Одна сериализованная сессия; чтение и управление используют её; intent и transmission marker сохранены до управляющей GATT-записи",
+      "testRefs": []
+    },
+    {
+      "id": "T02",
+      "level": "transport",
+      "state": "planned",
+      "given": "Fake BLE и виртуальное время",
+      "when": "Disconnect до записи, после записи, после ACK и перед callback",
+      "expect": "Доказанная неотправка отличима от неизвестного исхода; дозирующая запись не повторена",
+      "testRefs": []
+    },
+    {
+      "id": "T03",
+      "level": "transport",
+      "state": "planned",
+      "given": "Два запроса и две сессии",
+      "when": "Поздний ответ предыдущей сессии/неожиданный opcode",
+      "expect": "Ответ не завершает чужой запрос; очередь сохраняет порядок",
+      "testRefs": []
+    },
+    {
+      "id": "T04",
+      "level": "transport",
+      "state": "planned",
+      "given": "Чтение и управляющая операция",
+      "when": "Timeout, reconnect и конкурентный heartbeat",
+      "expect": "Безопасное чтение повторяется по политике; новая управляющая команда не обгоняет сверку",
+      "testRefs": []
+    },
+    {
+      "id": "H01",
+      "level": "history",
+      "state": "planned",
+      "given": "Ответы истории без локального intent",
+      "when": "Болюс/остановка с кнопок помпы",
+      "expect": "Внешние события импортированы, cursor продвинут только по полному диапазону",
+      "testRefs": []
+    },
+    {
+      "id": "H02",
+      "level": "history",
+      "state": "planned",
+      "given": "Повтор страниц и одинаковый счётчик",
+      "when": "Переустановка/переполнение поколения истории",
+      "expect": "Те же события не дублируются, новые не сливаются со старыми",
+      "testRefs": []
+    },
+    {
+      "id": "H03",
+      "level": "history",
+      "state": "planned",
+      "given": "Несколько похожих операций",
+      "when": "Неоднозначное совпадение времени/количества",
+      "expect": "Факты сохранены, intent остаётся неопределённым",
+      "testRefs": []
+    },
+    {
+      "id": "H04",
+      "level": "history",
+      "state": "planned",
+      "given": "История вокруг смены времени",
+      "when": "Сдвиг часов/зоны, DST",
+      "expect": "Сохраняются порядок, duration и происхождение; нет отрицательных интервалов и дублей",
+      "testRefs": []
+    },
+    {
+      "id": "H05",
+      "level": "history",
+      "state": "planned",
+      "given": "Пропуск страницы, связь отсутствует",
+      "when": "Неполный диапазон истории",
+      "expect": "Пропуск не превращается в нулевой базал; readiness закрыта",
+      "testRefs": []
+    },
+    {
+      "id": "H06",
+      "level": "history",
+      "state": "planned",
+      "given": "Реальная запись не соответствует запросу",
+      "when": "Количество выше запроса или ниже ранее наблюдённого прогресса",
+      "expect": "Факт сохранён отдельно от подтверждения intent; расхождение видно и блокирует новые автоматические действия",
+      "testRefs": []
+    },
+    {
+      "id": "I01",
+      "level": "host",
+      "state": "planned",
+      "given": "Одна mutable-операция в Trio",
+      "when": "Частичная отмена с финальным событием",
+      "expect": "Прежний sync ID обновлён, история/IOB соответствуют подтверждённому итогу, второй дозы нет",
+      "testRefs": []
+    },
+    {
+      "id": "I02",
+      "level": "host",
+      "state": "planned",
+      "given": "Событие сохранено в outbox",
+      "when": "Сбой до/после принятия host и до очистки outbox",
+      "expect": "Повтор прежнего ID не дублирует историю; событие не теряется",
+      "testRefs": []
+    },
+    {
+      "id": "I03",
+      "level": "host",
+      "state": "planned",
+      "given": "Несколько pending-событий",
+      "when": "Импорт одной страницы с replacePendingEvents",
+      "expect": "Частичный набор не удаляет остальные pending; полная замена требует полного набора",
+      "testRefs": []
+    },
+    {
+      "id": "I04",
+      "level": "host",
+      "state": "planned",
+      "given": "Решение алгоритма уже рассчитано",
+      "when": "Внешний болюс перед TBR или между TBR и SMB",
+      "expect": "Новая история принята Trio; старый остаток решения отклонён и пересчитан",
+      "testRefs": []
+    },
+    {
+      "id": "I05",
+      "level": "host",
+      "state": "planned",
+      "given": "Обычное TBR → SMB без внешнего события",
+      "when": "Подтверждение собственной ожидаемой TBR",
+      "expect": "Не возникает бесконечного пересчёта или обхода revision; допустимое продолжение подтверждено контрактом",
+      "testRefs": []
+    },
+    {
+      "id": "I06",
+      "level": "host",
+      "state": "planned",
+      "given": "Trio manual/auto/remote entry points",
+      "when": "Неизвестный исход, stale history, ещё не принятый outbox",
+      "expect": "Каждая новая bolus/TBR/resume запрещена; отмена и сверка имеют отдельные условия",
+      "testRefs": []
+    },
+    {
+      "id": "C01",
+      "level": "capabilities",
+      "state": "planned",
+      "given": "Профиль не совпадает",
+      "when": "Запись профиля и timeout перед контрольным чтением",
+      "expect": "Сверка разрешена; success только после равенства, новая подача до этого закрыта",
+      "testRefs": []
+    },
+    {
+      "id": "C02",
+      "level": "capabilities",
+      "state": "planned",
+      "given": "TBR и известное базовое расписание",
+      "when": "Естественное истечение, отмена, reconnect после конца",
+      "expect": "Правильные границы и возврат к известному профилю без продления до времени обнаружения",
+      "testRefs": []
+    },
+    {
+      "id": "C03",
+      "level": "capabilities",
+      "state": "planned",
+      "given": "Границы аппаратных единиц/лимитов",
+      "when": "Значения у границ, unsupported limit write",
+      "expect": "Нет неверного округления/выхода за пределы; локальный лимит не объявлен аппаратным",
+      "testRefs": []
+    },
+    {
+      "id": "D01",
+      "level": "storage",
+      "state": "planned",
+      "given": "Версионированный store",
+      "when": "Сбой до/после замены файла и setAttributes",
+      "expect": "Память/диск согласованы либо требуется восстановление; новая команда не отправляется",
+      "testRefs": []
+    },
+    {
+      "id": "D02",
+      "level": "storage",
+      "state": "implemented",
+      "given": "Устройство уже зарегистрировано",
+      "when": "Файл исчез/запись запрещена/схема неизвестна",
+      "expect": "Не создаётся пустой готовый журнал; явное восстановление",
+      "testRefs": [
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testLegacySchemaOneWithMissingJournalFailsClosed",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testSchemaTwoOnboardedStateCannotCreateReplacementJournalWhenRegistrationIsInvalid"
+      ]
+    },
+    {
+      "id": "D03",
+      "level": "storage",
+      "state": "planned",
+      "given": "Один владелец журнала",
+      "when": "Конкурентные callbacks, restart, миграция",
+      "expect": "Нет второго писателя и потерянного изменения; recover завершён до readiness",
+      "testRefs": []
+    },
+    {
+      "id": "U01",
+      "level": "ui",
+      "state": "planned",
+      "given": "Подключение и ответ версии",
+      "when": "Ответ поддержанного или неизвестного формата",
+      "expect": "Поддержанный формат используется без списка разрешённых стендовых экземпляров; ошибка формата показана конкретно, успешное управление не выдумывается",
+      "testRefs": []
+    },
+    {
+      "id": "U02",
+      "level": "ui",
+      "state": "implemented",
+      "given": "Связь потеряна",
+      "when": "Нажатие отмены/остановки, затем поздний ответ",
+      "expect": "Ожидание подтверждения видно; нажатие кнопки само не создаёт успешную остановку",
+      "testRefs": [
+        "ios/WalnutLoopKitAdapter/Tests/WalnutViewModelTests.swift#testCancelBolusRequiresConfirmationAndRunsOnlyOnce",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testStaleCancellationIDCannotCancelTheNextBolus"
+      ]
+    },
+    {
+      "id": "U03",
+      "level": "ui",
+      "state": "implemented",
+      "given": "Все экраны",
+      "when": "Клавиатура, VoiceOver, 320 px, тёмная тема, увеличение текста",
+      "expect": "Порядок фокуса, доступные подписи, отсутствие скрытых действий и горизонтального обрезания",
+      "testRefs": [
+        "ios/WalnutLoopKitAdapter/Tests/WalnutConnectionScreenTests.swift#testConnectionFieldsFitSmallScreenWithAccessibilityText",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlScreenTests.swift#testConnectedScreenShowsPumpControls",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutViewModelTests.swift#testProfileEditorHasFortyEightAccessibleSlots",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutViewModelTests.swift#testRepeatedAppearanceDoesNotDuplicateObserverOrVisibilityCount"
+      ]
+    },
+    {
+      "id": "U04",
+      "level": "ui",
+      "state": "implemented",
+      "given": "Существующая Trio+ с Walnut и стабильная установка Trio",
+      "when": "Восстановление состояния и экспорт диагностики",
+      "expect": "Сохраняются существующие Trio+ Bundle ID/App Group и данные; стабильный Trio не изменяется; пароль и серийный номер не включаются в экспорт",
+      "testRefs": [
+        "ios/WalnutLoopKitAdapter/Tests/WalnutViewModelTests.swift#testHistoryUsesFullRecordsAndDiagnosticsDoNotExposeInternalIdentifiers",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testLegacyStateRoundTripPreservesUncertainDoseAndReceipt"
+      ]
+    },
+    {
+      "id": "B01",
+      "level": "bench",
+      "state": "planned",
+      "given": "Купленный экземпляр после получения и Walnut-модуль внутри Trio",
+      "when": "Подключение из настроек Walnut и сверка версии, статуса, профиля и истории с экраном помпы",
+      "expect": "Зафиксированы firmware/protocol/iOS; показатели совпадают, фактический обмен сохранён в локальном журнале",
+      "testRefs": []
+    },
+    {
+      "id": "B02",
+      "level": "bench",
+      "state": "planned",
+      "given": "Помпа отсоединена от человека",
+      "when": "Матрица команды/отмена/внешние кнопки/потеря ответа",
+      "expect": "Итог по устройству и истории согласован; сырые материалы локальны, fixtures обезличены",
+      "testRefs": []
+    },
+    {
+      "id": "B03",
+      "level": "bench",
+      "state": "planned",
+      "given": "Зафиксированные версии и журнал наблюдения",
+      "when": "Блокировка экрана, сеть отсутствует, restart, серия разрывов и длительное наблюдение",
+      "expect": "Записаны длительность/число циклов и все отказы; свежесть не подделывается, никаких необъяснённых повторов",
+      "testRefs": []
+    },
+    {
+      "id": "T05",
+      "level": "transport",
+      "state": "planned",
+      "given": "Режим B/P неизвестен или пароль обязателен",
+      "when": "Discovery и попытка чтения без поддержанного auth",
+      "expect": "Нет установки/подбора пароля и управляющих команд; понятная причина недоступности; discovery отдельно от готовности",
+      "testRefs": []
+    },
+    {
+      "id": "T06",
+      "level": "transport",
+      "state": "planned",
+      "given": "Локальное сопряжение с B/P",
+      "when": "Неверный пароль, reconnect, очистка/восстановление Keychain",
+      "expect": "Ошибка без секрета в логах/rawState; нет молчаливой смены пароля, обхода auth или автоматического перебора",
+      "testRefs": []
+    },
+    {
+      "id": "I07",
+      "level": "host",
+      "state": "implemented",
+      "given": "Фактическая TBR из помпы выше текущего maxBasal приложения",
+      "when": "Host принимает пакет событий",
+      "expect": "Факт сохранён с расхождением либо явно отклонён; молчаливого удаления с completion(nil) нет, outbox не очищен ошибочно; лимит новых команд сохранён",
+      "testRefs": [
+        "test-plan/fixtures/WalnutHistoryHostTests.swift#testDeliveredTBRAboveHostLimitIsPreservedAndExportable"
+      ]
+    },
+    {
+      "id": "I08",
+      "level": "host",
+      "state": "implemented",
+      "given": "Два разных непустых sync ID одного типа и времени",
+      "when": "Импорт обоих событий, затем повтор каждого",
+      "expect": "Оба факта сохранены раздельно, повтор каждого идемпотентен; legacy без ID проверен отдельно",
+      "testRefs": [
+        "test-plan/fixtures/WalnutHistoryHostTests.swift#testTwoWalnutBolusesAtTheSameTimestampKeepDistinctStableIdentities"
+      ]
+    },
+    {
+      "id": "I09",
+      "level": "host",
+      "state": "implemented",
+      "given": "Trio с полнофункциональным Walnut manager и fake transport",
+      "when": "UI/auto/remote вызывают bolus/TBR/cancel/suspend/resume, профиль и часы; вызовы повторяются после restore",
+      "expect": "Поддержанные команды проходят через устойчивый intent и передаются при корректном состоянии; ошибки авторизации, параметров, журнала и неизвестного исхода обрабатываются по контракту; отмена имеет отдельный путь",
+      "testRefs": [
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testBolusPersistsBeforeWriteAndAcknowledgementDoesNotCreateFinalDelivery",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testTempBasalRecordsDurableBoundaryAfterLastBluetoothWrite",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testSuspendAndResumeRequireMatchingPumpStatus",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutControlManagerTests.swift#testAutomaticTempBasalNeedsReconciledHistoryBeforeCreatingAnIntent"
+      ]
+    },
+    {
+      "id": "I10",
+      "level": "host",
+      "state": "implemented",
+      "given": "Trio с настоящим Walnut manager в каталоге",
+      "when": "Onboarding, открытие настроек/диагностики, команда, уничтожение процесса и restore",
+      "expect": "Восстановлен тот же manager и устойчивый журнал; одна BLE-сессия; история обновляет прежние ID, неизвестная отправленная команда не повторяется; удалённый manager не восстанавливается",
+      "testRefs": [
+        "test-plan/fixtures/WalnutHostTests.swift#testCatalogRestoresNativeManagerAndKeepsExistingAliases",
+        "ios/WalnutLoopKitAdapter/Tests/WalnutBenchTests.swift#testColdBenchRestoreCanReturnToOriginalWithoutRetransmission"
+      ]
+    }
+  ],
+  "updatedAt": "2026-11-24"
+}

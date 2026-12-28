@@ -1,0 +1,18 @@
+{
+  "readRequestsCompleted": [
+    0,
+    10,
+    11,
+    39
+  ],
+  "status": {
+    "scheduledBasalRate": 1,
+    "tempBasalActive": true,
+    "tempBasalRate": 0,
+    "tempBasalDurationMinutes": 30
+  },
+  "activeTempBasal": {
+    "rate": 0,
+    "durationMinutes": 30
+  }
+}

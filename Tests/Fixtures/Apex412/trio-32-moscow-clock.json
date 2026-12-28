@@ -1,0 +1,110 @@
+{
+  "status": {
+    "tempBasalRate": 2.0,
+    "tempBasalDurationMinutes": 30,
+    "tempBasalElapsedMinutes": 7
+  },
+  "journal": {
+    "schemaVersion": 1,
+    "deviceID": "replay-32",
+    "timeZoneIdentifier": "Asia/Dubai",
+    "clockEpoch": 2,
+    "revision": 2,
+    "decisionRevision": 1,
+    "localMaximumBolusSteps": 400,
+    "localMaximumBasalSteps": 400,
+    "insulinActionDuration": 21600,
+    "operations": [
+      {
+        "id": "clock-dubai",
+        "kind": "clock",
+        "phase": "confirmed",
+        "createdAt": 817924603.0,
+        "sentAt": 817924613.0,
+        "acceptedAt": 817924614.0,
+        "completedAt": 817924623.0,
+        "parameters": {
+          "requestedSteps": 0,
+          "clockTimeZone": "Asia/Dubai",
+          "clockDate": 817924613.0
+        },
+        "clockEpoch": 1,
+        "automatic": false,
+        "baselineBolusKeys": [],
+        "baselineTempBasalKeys": []
+      },
+      {
+        "id": "clock-moscow",
+        "kind": "clock",
+        "phase": "accepted",
+        "createdAt": 817928203.0,
+        "sentAt": 817928208.0,
+        "acceptedAt": 817928209.0,
+        "parameters": {
+          "requestedSteps": 0,
+          "clockTimeZone": "Europe/Moscow",
+          "clockDate": 817928208.0
+        },
+        "clockEpoch": 2,
+        "automatic": false,
+        "baselineBolusKeys": [],
+        "baselineTempBasalKeys": []
+      }
+    ],
+    "events": [],
+    "outbox": [],
+    "boluses": [],
+    "tempBasals": [],
+    "historyEventIDs": {},
+    "historyEpochs": {},
+    "historyIssues": [],
+    "ambiguousBoluses": [],
+    "ambiguousTempBasals": [],
+    "basalCoverage": []
+  },
+  "events": [
+    {
+      "event": "command-prepared",
+      "operationID": "clock-moscow"
+    },
+    {
+      "event": "transmission-started",
+      "operationID": "clock-moscow"
+    },
+    {
+      "event": "write-completed",
+      "operationID": "clock-moscow"
+    },
+    {
+      "event": "command-finished",
+      "operationID": "clock-moscow"
+    },
+    {
+      "event": "temp-basal-readback",
+      "readback": {
+        "completed": [
+          49
+        ],
+        "interrupted": {
+          "request": 0,
+          "frames": 0,
+          "declared": 0,
+          "reason": "disconnected",
+          "stage": "reading"
+        }
+      }
+    },
+    {
+      "event": "read-failed",
+      "readback": {
+        "outcome": "stop-disconnected"
+      }
+    },
+    {
+      "event": "read-failed",
+      "readback": {
+        "outcome": "stop-notFound"
+      }
+    }
+  ]
+}
