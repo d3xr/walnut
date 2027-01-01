@@ -12,6 +12,19 @@ Walnut connects a compatible insulin pump to [Trio+](https://github.com/d3xr/Tri
 
 **Start in Open Loop.** A lost response can mean a command reached the pump. Check the pump and reconcile the journal before doing anything that might repeat delivery. An unmeasured interval has no known amount. A blank amount is not a measured zero. This DIY project has no demonstrated clinical validation. Simulator tests cannot establish delivery or sensor accuracy.
 
+## Open Source Maintenance & Roadmap
+
+**Walnut** is an open-source native iOS / LoopKit Bluetooth LE driver for insulin pumps, built for automated insulin delivery (AID) systems including [Trio+](https://github.com/d3xr/Trio) (based on OpenAPS / LoopKit).
+
+- **Usage & community:** Early-stage open-source project in the `#WeAreNotWaiting` DIY diabetes ecosystem (public repositories `d3xr/walnut` and `d3xr/Trio`, active hardware-in-the-loop bench testing and forks by community testers).
+- **Maintenance:** Primary maintainer — designing the BLE protocol layer (`WalnutProtocol`), crash-safe command journaling and reconciliation (`WalnutState`), the `LoopKit` adapter, and the `Trio+` integration branch, triaging issues and preparing releases.
+- **Latest release:** `v0.1.0` (January 2027).
+- **How Codex helps this project:** Expanding deterministic simulator and replay test coverage for interrupted BLE writes and pump-clock edge cases, auditing safety-critical dosing and reconciliation state machines, reviewing PRs, and speeding up verified releases for the Trio+ / LoopKit community.
+
+### Why this project matters
+
+Star count is still low because this is a specialized medical-device driver rather than a general-purpose library, yet reliability here is safety-critical: people with Type 1 diabetes and DIY AID builders depend on accurate bolus/basal accounting, duplicate-delivery prevention, and safe recovery after Bluetooth drops. Maintaining both the BLE pump driver (`Walnut`) and its `Trio+` host integration solo requires extensive edge-case testing and code audits.
+
 ## Build and test
 
 On a Mac with full Xcode, XcodeGen, Git and Python 3.10 or later, run the following from the repository root. The Swift package tests do not require a pump.
