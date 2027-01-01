@@ -25,6 +25,10 @@ Walnut connects a compatible insulin pump to [Trio+](https://github.com/d3xr/Tri
 
 Star count is still low because this is a specialized medical-device driver rather than a general-purpose library, yet reliability here is safety-critical: people with Type 1 diabetes and DIY AID builders depend on accurate bolus/basal accounting, duplicate-delivery prevention, and safe recovery after Bluetooth drops. Maintaining both the BLE pump driver (`Walnut`) and its `Trio+` host integration solo requires extensive edge-case testing and code audits.
 
+### Maintainer
+
+Maintained by **Iskander Vafin** ([`@d3xr`](https://github.com/d3xr) · [Telegram `@shkaf50`](https://t.me/shkaf50) · [cyber-dia.ru](https://cyber-dia.ru)), Senior PM (ML/Recommendations) and lecturer at Innopolis University. Part of a broader open-source DIY diabetes hardware/software stack including [Trio+](https://github.com/d3xr/Trio), [xDrip+ iOS](https://github.com/d3xr/xdrip-plus), and [Pickle / Pickle NG](https://github.com/d3xr/pickle-ng).
+
 ## Build and test
 
 On a Mac with full Xcode, XcodeGen, Git and Python 3.10 or later, run the following from the repository root. The Swift package tests do not require a pump.
